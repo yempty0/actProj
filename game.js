@@ -1,7 +1,7 @@
 /* =========================================================
    예빈 RUN : 나의 인생 연출 계획
    문구는 전부 아래 STORY 안에 있다. 여기만 고치면 게임 전체에 반영된다.
-   dur = 그 스테이지를 달리는 시간(초). 아이템을 먹으면 조금 더 빨리 큰다.
+   goal = 그 스테이지에서 먹어야 하는 개수. 먹어야만 큰다.
    ========================================================= */
 const STORY = {
   title: '예빈 RUN',
@@ -19,7 +19,7 @@ const STORY = {
     {
       key: 'kid', time: '과거', block: '🧒 어린 시절', name: '유치원생 예빈',
       sub: '할머니 할아버지 손에서 온 동네를 뛰어다니던 때',
-      dur: 27, speed: 330,
+      goal: 130, speed: 430,
       items: [['🍖','고기'],['🍚','할머니 밥'],['🥛','우유'],['🍎','사과'],['🩹','씩씩함']],
       low: '돌멩이', tall: '돌담', over: null,
       events: [
@@ -41,7 +41,7 @@ const STORY = {
     {
       key: 'student', time: '과거', block: '👓 고등학생', name: '고등학생 예빈',
       sub: '전교 1등 그리고 영어라는 약점',
-      dur: 28, speed: 360,
+      goal: 140, speed: 460,
       items: [['📚','책'],['🥇','전교 1등'],['✏️','연필'],['🔤','영어 단어'],['🎤','면접 연습']],
       low: '떨리는 목소리', tall: '수능', over: 'ENGLISH',
       events: [
@@ -65,7 +65,7 @@ const STORY = {
     {
       key: 'adult', time: '현재', block: '🏫 대학생', name: '대학생 예빈',
       sub: '소프트웨어학부 2학년 끝자락',
-      dur: 30, speed: 390,
+      goal: 160, speed: 490,
       items: [['💻','코딩'],['🎭','ACT 수업'],['🤝','친구들'],['🏠','기숙사'],['📈','학점'],['🍻','놀기']],
       low: '버그', tall: '시험 기간', over: '진로 고민',
       events: [
@@ -90,7 +90,7 @@ const STORY = {
     {
       key: 'office', time: '미래', block: '💼 회사원', name: '회사원 예빈',
       sub: '취업 그리고 설레는 크리스마스',
-      dur: 30, speed: 420,
+      goal: 160, speed: 520,
       items: null,
       low: '서류 탈락', tall: '취업 경쟁', over: '번아웃', lowE: '📄', overE: '🔥',
       events: [
@@ -115,7 +115,7 @@ const STORY = {
     {
       key: 'bride', time: '미래', block: '💍 결혼', name: '신부 예빈',
       sub: '크리스마스에 손잡았던 그 사람이랑',
-      dur: 26, speed: 380,
+      goal: 130, speed: 480,
       items: [['💍','반지'],['💐','부케'],['🎂','웨딩 케이크'],['🥂','건배'],['💌','축하 편지']],
       low: '드레스 밟힘', tall: '하객 줄', over: '부케 쟁탈전', lowE: '👠', overE: '💐',
       events: [
@@ -139,7 +139,7 @@ const STORY = {
     {
       key: 'traveler', time: '미래', block: '✈️ 세계 여행', name: '여행자 예빈',
       sub: '여권에 도장 찍으러 간다',
-      dur: 30, speed: 410,
+      goal: 150, speed: 510,
       items: [['✈️','비행기표'],['🗺️','지도'],['📸','사진'],['🧳','캐리어'],['🌍','새 나라']],
       low: '캐리어', tall: '비행기 연착', over: '영어 질문', lowE: '🧳', overE: '💬',
       events: [
@@ -163,7 +163,7 @@ const STORY = {
     {
       key: 'senior', time: '미래', block: '👵 노년', name: '할머니 예빈',
       sub: '친구들이랑 노느라 바쁜 할머니',
-      dur: 27, speed: 340,
+      goal: 130, speed: 440,
       items: [['🍵','차 한 잔'],['🍲','맛집'],['💐','꽃'],['🤝','친구'],['🎤','노래']],
       low: '허리 삐끗', tall: '계단', over: '잔소리', lowE: '🧶', overE: '💬',
       events: [
@@ -252,7 +252,7 @@ function fit() {
   stageEl.style.transform = `scale(${s})`;
   stageEl.style.left = (innerWidth - W * s) / 2 + 'px';
   stageEl.style.top = (innerHeight - H * s) / 2 + 'px';
-  DPR = Math.min(2.5, (window.devicePixelRatio || 1) * s);
+  DPR = Math.min(2, (window.devicePixelRatio || 1) * s);
   cv.width = W * DPR; cv.height = H * DPR;
 }
 addEventListener('resize', fit); fit();
@@ -384,7 +384,7 @@ function qteHit() {
   } else { SFX.hit(); E.msg = ['삐끗!', '아 떨려', '다시!'][E.tried % 3]; flash = 0.25; }
   E.msgT = 0.7;
   if (E.hits >= E.need || E.tried >= E.tries) {
-    E.done = true; E.doneT = 0; growth += E.bonus; SFX.level();
+    E.done = true; E.doneT = 0; growth += E.bonus * 3; SFX.level();
     pops.push({ x: 480, y: 150, txt: '+성장 보너스', life: 1.6 });
   }
 }
@@ -550,7 +550,7 @@ function update(dt) {
     const E = ev; E.t += dt;
     if (E.t < 1) { bgX += speed * dt; P.run += dt; }
     if (E.t > 1 && !E.boom) { E.boom = true; SFX.hit(); flash = 0.8; burst(220, GROUND - 120, '#fff', 20); }
-    if (E.t > 5) { ev = null; state = 'play'; P.inv = 2; bandage = true; growth += 1; hp = 100;
+    if (E.t > 5) { ev = null; state = 'play'; P.inv = 2; bandage = true; growth += 3; hp = 100;
       pops.push({ x: 200, y: GROUND - 180, txt: '+씩씩함 🩹', life: 1.6 }); }
     return;
   }
@@ -558,7 +558,7 @@ function update(dt) {
 
   const S = STORY.stages[st];
   // 이벤트 시작 체크
-  if (!ev && S.events && evIdx < S.events.length && growth >= S.events[evIdx].at * S.dur) { startEvent(S.events[evIdx++]); if (state !== 'play') return; }
+  if (!ev && S.events && evIdx < S.events.length && growth >= S.events[evIdx].at * S.goal) { startEvent(S.events[evIdx++]); if (state !== 'play') return; }
   if (evBanner && (evBanner.t -= dt) <= 0) evBanner = null;
   if (ev) {
     ev.t += dt;
@@ -567,7 +567,6 @@ function update(dt) {
     if (ev.t > ev.dur) { if (ev.fx === 'petal') petalOn = false; ev = null; }
   }
   const sp = speed * (ev && ev.type === 'fever' ? 1.35 : 1);
-  growth += dt;
   bgX += sp * dt; dist += sp * dt; P.run += dt;
   if (banner > 0) banner -= dt;
   if (dist >= nextSpawn) { if (ev && ev.type === 'rain') nextSpawn = dist + 200; else spawn(); }
@@ -591,8 +590,8 @@ function update(dt) {
       const cx = Math.max(hb.x, Math.min(o.x, hb.x + hb.w)), cy = Math.max(hb.y, Math.min(o.y, hb.y + hb.h));
       if ((cx - o.x) ** 2 + (cy - o.y) ** 2 < 24 * 24) {
         o.dead = true; eaten++;
-        if (o.star) { growth += 1; hp = Math.min(100, hp + 20); SFX.star(); burst(o.x, o.y, '#ffe36b', 18); }
-        else { growth += (ev && ev.type === 'fever') ? 0.25 : 0.12; hp = Math.min(100, hp + 3); SFX.eat(); burst(o.x, o.y, '#fff6c8', 6); }
+        if (o.star) { growth += 3; hp = Math.min(100, hp + 20); SFX.star(); burst(o.x, o.y, '#ffe36b', 18); }
+        else { growth += (ev && ev.type === 'fever') ? 2 : 1; hp = Math.min(100, hp + 3); SFX.eat(); burst(o.x, o.y, '#fff6c8', 6); }
         pops.push({ x: o.x, y: o.y - 20, txt: '+' + o.name, life: 0.8 });
       }
     } else if (o.t === 'obs' && P.inv <= 0) {
@@ -606,7 +605,7 @@ function update(dt) {
   });
   objs = objs.filter(o => o.x > -260 && !o.dead);
 
-  if (growth >= S.dur) {
+  if (growth >= S.goal) {
     state = 'clear'; lvT = 0; ev = null; evBanner = null; petalOn = false; SFX.star(); burst(170, P.y - 80, '#ffe36b', 30);
     P.y = GROUND; P.vy = 0; objs = [];
   } else if (hp <= 0) {
@@ -893,7 +892,7 @@ const REGIONS = [ // 여행 스테이지: 파리 → 이집트 → 일본
   { sky: ['#ffb45e', '#fff0c9'], ground: '#e6c27f', groundD: '#cfa760', dirt: '#f3dca8' },
   { sky: ['#9ec9ff', '#ffe6f0'], ground: '#a7d394', groundD: '#86b873', dirt: '#f3c4d6' },
 ];
-const region = () => Math.min(2, Math.floor(growth / STORY.stages[5].dur * 3));
+const region = () => Math.min(2, Math.floor(growth / STORY.stages[5].goal * 3));
 function cloud(x, y, s) { ctx.beginPath(); ctx.arc(x, y, 22 * s, 0, 7); ctx.arc(x + 24 * s, y - 10 * s, 26 * s, 0, 7); ctx.arc(x + 50 * s, y, 20 * s, 0, 7); ctx.fill(); }
 function drawBG(si, X) {
   const th = si === 5 ? REGIONS[region()] : THEMES[si];
@@ -1035,9 +1034,9 @@ function hud() {
   const hw = Math.floor(228 * Math.max(0, hp) / 100 / 12) * 12; ctx.fillRect(50, 18, hw, 18);
   ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(50, 18, hw, 5);
   ctx.fillStyle = '#2b2140'; ctx.fillRect(298, 10, 404, 34);
-  ctx.fillStyle = '#4fd1a5'; ctx.fillRect(302, 14, Math.floor(396 * Math.min(1, growth / S.dur) / 6) * 6, 26);
+  ctx.fillStyle = '#4fd1a5'; ctx.fillRect(302, 14, Math.floor(396 * Math.min(1, growth / S.goal) / 6) * 6, 26);
   ctx.fillStyle = '#fff'; ctx.font = '15px Galmuri11'; ctx.textAlign = 'center';
-  ctx.fillText(`${S.time}  ${S.name}  성장 ${Math.min(100, Math.floor(growth / S.dur * 100))}%`, 500, 32);
+  ctx.fillText(`${S.time}  ${S.name}  먹은 것 ${Math.min(growth, S.goal)}/${S.goal}`, 500, 32);
   for (let i = 0; i <= LAST; i++) { ctx.fillStyle = i < st ? '#ffd43b' : i === st ? '#fff' : 'rgba(255,255,255,.35)'; ctx.fillRect(712 + i * 16, 22, 10, 10); }
   ctx.fillStyle = '#2b2140'; ctx.fillRect(842, 12, 108, 30); ctx.fillStyle = '#fff'; ctx.fillRect(845, 15, 102, 24);
   ctx.fillStyle = '#2b2140'; ctx.font = '15px Galmuri11'; ctx.textAlign = 'right'; ctx.fillText(`🍀 ${eaten}`, 935, 32);
@@ -1045,15 +1044,11 @@ function hud() {
 
 /* ---------- 메인 렌더 ---------- */
 function render() {
-  // 1) 게임 세계 → 저해상도 캔버스
-  ctx = LCTX; UIQ = [];
-  ctx.setTransform(1 / PX, 0, 0, 1 / PX, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  // 화면은 선명하게 그대로 그리고 글씨와 UI만 오락실 느낌으로
+  ctx = HCTX; UIQ = [];
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   if (state === 'ending') renderEnding(); else drawWorld();
-  // 2) 크게 늘려서 화면에 (픽셀 그대로)
-  HCTX.setTransform(1, 0, 0, 1, 0, 0); HCTX.imageSmoothingEnabled = false;
-  HCTX.drawImage(low, 0, 0, cv.width, cv.height);
-  // 3) 글씨와 UI는 선명하게
-  ctx = HCTX; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.imageSmoothingEnabled = false;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   UIQ.forEach(f => f());
   if (state !== 'ending' && state !== 'title') drawUI();
   if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${Math.max(0, flash)})`; ctx.fillRect(0, 0, W, H); }
@@ -1064,14 +1059,14 @@ function drawWorld() {
   ctx.save();
   if (wob) { ctx.translate(W / 2, H / 2); ctx.rotate(Math.sin(T * 2.3) * 0.035); ctx.scale(1.04, 1.04); ctx.translate(-W / 2, -H / 2); }
   drawBG(si, bgX);
-  if (snowOn && state !== 'title') { ctx.fillStyle = 'rgba(28,36,96,.42)'; ctx.fillRect(0, 0, W, GROUND); ctx.fillStyle = 'rgba(255,255,255,.9)'; snowP.forEach(f => { ctx.fillRect(f.x, f.y, f.r * 2, f.r * 2); }); }
-  if (petalOn && state !== 'title') { ctx.fillStyle = '#ffb7d0'; snowP.forEach(f => { ctx.fillRect(f.x, f.y, f.r * 3, f.r * 2); }); }
+  if (snowOn && state !== 'title') { ctx.fillStyle = 'rgba(28,36,96,.42)'; ctx.fillRect(0, 0, W, GROUND); ctx.fillStyle = 'rgba(255,255,255,.9)'; snowP.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }); }
+  if (petalOn && state !== 'title') { ctx.fillStyle = '#ffb7d0'; snowP.forEach(f => { ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * 2.2, f.r * 1.2, f.a + T * 2, 0, 7); ctx.fill(); }); }
   if (state !== 'title') {
     objs.forEach(o => o.t === 'obs' ? drawObs(o) : drawItem(o));
     if (state !== 'levelup' || !morphed) drawBuddies();
     if (state === 'faint') drawObs({ k: 'tall', x: Math.max(205, W - (W - 205) * Math.min(1, ev.t)), y: GROUND - 150, w: 60, h: 150, label: '돌담' });
     drawPlayer();
-    parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 6, 6); }); ctx.globalAlpha = 1;
+    parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 5, 5); }); ctx.globalAlpha = 1;
     if (state === 'levelup') for (let i = 0; i < 3; i++) { const a = T * 3 + i * 2.1; ctx.drawImage(emo('✨', 30), 170 + Math.cos(a) * 80 - 20, P.y - 90 + Math.sin(a) * 80 - 20); }
   } else {
     STORY.stages.map(x => x.key).forEach((k, i) => {
@@ -1212,7 +1207,7 @@ function renderEnding() {
 /* ---------- 루프 ---------- */
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
   update(dt); render();
   requestAnimationFrame(loop);
 }

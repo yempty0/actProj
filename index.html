@@ -17,8 +17,7 @@
   html,body{width:100%;height:100%;background:#1b1530;overflow:hidden;touch-action:none}
   #stage{position:absolute;width:960px;height:540px;transform-origin:0 0;overflow:hidden;
     font-family:Galmuri11,monospace;color:#2b2140}
-  canvas{position:absolute;left:0;top:0;width:960px;height:540px;display:block;image-rendering:pixelated}
-  #stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
+  canvas{position:absolute;left:0;top:0;width:960px;height:540px;display:block}
   .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,14,40,.55);z-index:5}
   .ov.show{display:flex}
   .card{background:#fffaf0;border-radius:0;padding:26px 34px;max-width:720px;box-shadow:8px 8px 0 #2b2140;text-align:center;border:4px solid #2b2140;outline:4px solid #fffaf0;outline-offset:-10px}
@@ -149,6 +148,6 @@
   <div class="pad" id="padSlide">숙이기</div>
 </div>
 <div id="rot">📱 폰을 가로로 돌려 주세요<br><small style="font-size:15px">가로로 해야 잘 보여요</small></div>
-<script src="game.js?v=6"></script>
+<script src="game.js?v=8"></script>
 </body>
 </html>
