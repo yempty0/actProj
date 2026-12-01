@@ -5,33 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>예빈 RUN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  /* 갈무리 도트 폰트 (OFL) — 저장소에 같이 올린 파일 → 없으면 CDN */
+  @font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url('Galmuri11.woff2') format('woff2'),url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2')}
+  @font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url('Galmuri11-Bold.woff2') format('woff2'),url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2')}
+  @font-face{font-family:Galmuri14;font-display:swap;src:url('Galmuri14.woff2') format('woff2'),url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri14.woff2') format('woff2')}
+</style>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   html,body{width:100%;height:100%;background:#1b1530;overflow:hidden;touch-action:none}
-  #stage{position:absolute;width:960px;height:540px;transform-origin:0 0;overflow:hidden;border-radius:14px;
-    font-family:'Jua','Gowun Dodum',system-ui,sans-serif;color:#2b2140}
-  canvas{position:absolute;left:0;top:0;width:960px;height:540px;display:block}
+  #stage{position:absolute;width:960px;height:540px;transform-origin:0 0;overflow:hidden;
+    font-family:Galmuri11,monospace;color:#2b2140}
+  canvas{position:absolute;left:0;top:0;width:960px;height:540px;display:block;image-rendering:pixelated}
+  #stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)}
   .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,14,40,.55);z-index:5}
   .ov.show{display:flex}
-  .card{background:#fffaf0;border-radius:22px;padding:26px 34px;max-width:720px;box-shadow:0 10px 0 #d9c7a3,0 20px 40px rgba(0,0,0,.35);text-align:center;border:4px solid #2b2140}
-  .card h1{font-size:46px;line-height:1.1;color:#ff6b3d;text-shadow:3px 3px 0 #2b2140;letter-spacing:1px}
+  .card{background:#fffaf0;border-radius:0;padding:26px 34px;max-width:720px;box-shadow:8px 8px 0 #2b2140;text-align:center;border:4px solid #2b2140;outline:4px solid #fffaf0;outline-offset:-10px}
+  .card h1{font-size:46px;line-height:1.1;color:#ff6b3d;text-shadow:4px 4px 0 #2b2140;letter-spacing:2px;font-family:Galmuri14,Galmuri11,monospace;font-weight:400}
   .card h2{font-size:30px;margin-bottom:8px}
-  .card .tag{display:inline-block;background:#2b2140;color:#ffe36b;border-radius:99px;padding:4px 14px;font-size:16px;margin-bottom:10px}
-  .card p{font-family:'Gowun Dodum',sans-serif;font-size:18px;line-height:1.6;margin:6px 0;color:#3b3150}
+  .card .tag{display:inline-block;background:#2b2140;color:#ffe36b;border-radius:0;padding:4px 14px;font-size:15px;margin-bottom:10px}
+  .card p{font-family:Galmuri11,monospace;font-size:18px;line-height:1.6;margin:6px 0;color:#3b3150}
   .card .rows{text-align:left;margin:12px 0}
-  .card .rows div{font-family:'Gowun Dodum',sans-serif;font-size:17px;line-height:1.55;padding:6px 10px;border-radius:10px;margin:4px 0;background:#f3ead8}
-  .card .rows b{font-family:'Jua',sans-serif;color:#ff6b3d;margin-right:8px}
-  .btn{font-family:'Jua',sans-serif;font-size:24px;border:4px solid #2b2140;background:#ffd43b;color:#2b2140;border-radius:16px;padding:10px 28px;margin:10px 6px 0;cursor:pointer;box-shadow:0 5px 0 #2b2140}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2b2140}
+  .card .rows div{font-family:Galmuri11,monospace;font-size:17px;line-height:1.55;padding:6px 10px;border-radius:0;margin:4px 0;background:#f3ead8;border-left:4px solid #ff6b3d}
+  .card .rows b{font-family:Galmuri11,monospace;color:#ff6b3d;margin-right:8px}
+  .btn{font-family:Galmuri11,monospace;font-size:24px;border:4px solid #2b2140;background:#ffd43b;color:#2b2140;border-radius:0;padding:10px 28px;margin:10px 6px 0;cursor:pointer;box-shadow:5px 5px 0 #2b2140}
+  .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #2b2140}
   .btn.alt{background:#8be0c6}
   .small{font-size:14px!important;color:#7a6f8a!important}
   .book{max-width:800px;width:800px;padding:12px 28px 12px;text-align:left}
   .book .tag{display:table;margin:0 auto 8px}
   .blocks{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-  .blocks i{font-style:normal;color:#b9a98a;font-size:16px}
-  .blk{font-size:15px;padding:5px 10px;border-radius:10px;border:3px solid #2b2140;background:#e9e1cf;color:#9a8f7c;
-       box-shadow:0 3px 0 #2b2140}
+  .blocks i{font-style:normal;color:#b9a98a;font-size:12px}
+  .blk{font-size:12.5px;padding:3px 7px;border-radius:0;border:3px solid #2b2140;background:#e9e1cf;color:#9a8f7c;
+       box-shadow:3px 3px 0 #2b2140}
   .blk.done{background:#8be0c6;color:#2b2140}
   .blk.now{background:#ffd43b;color:#2b2140;animation:pop .6s ease-out}
   @keyframes pop{0%{transform:scale(.3) translateY(-20px);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
@@ -39,32 +46,35 @@
   .stBody h2{font-size:27px;margin:2px 0 6px;color:#2b2140}
   .stBody h2 small{font-size:14px;color:#fff;background:#7a5cff;border-radius:8px;padding:2px 8px;vertical-align:middle;margin-left:6px}
   .stBody p{font-size:16px!important;line-height:1.52!important;margin:0 0 5px!important;text-indent:.4em}
-  .point{font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.6;background:#fff1b8;border:3px dashed #e0a800;border-radius:12px;padding:8px 12px;margin-top:6px}
-  .point b{font-family:'Jua',sans-serif;color:#ff6b3d;margin-right:8px}
+  .point{font-family:Galmuri11,monospace;font-size:16px;line-height:1.6;background:#fff1b8;border:3px dashed #e0a800;border-radius:0;padding:8px 12px;margin-top:6px}
+  .point b{font-family:Galmuri11,monospace;color:#ff6b3d;margin-right:8px}
   .book .btn{display:block;margin:8px auto 0;padding:8px 28px}
   .stBody::-webkit-scrollbar{width:6px}.stBody::-webkit-scrollbar-thumb{background:#d9c7a3;border-radius:3px}
+  /* 길게 읽는 글은 일반 폰트 (가독성) */
+  .stBody p,.point,.card .rows div,.choice p,#tSub,#chSub,#fallText,#endText .l:not(.big):not(.credit){font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif!important}
+  .stBody p{font-size:16.5px!important}
   .choices{display:flex;gap:18px;margin-top:10px}
-  .choice{flex:1;background:#fff;border:4px solid #2b2140;border-radius:18px;padding:14px;cursor:pointer;text-align:left;box-shadow:0 5px 0 #2b2140;transition:transform .1s}
+  .choice{flex:1;background:#fff;border:4px solid #2b2140;border-radius:0;padding:14px;cursor:pointer;text-align:left;box-shadow:5px 5px 0 #2b2140;transition:transform .1s}
   .choice:hover{transform:translateY(-3px)}
   .choice .em{font-size:40px}
   .choice h3{font-size:24px;margin:4px 0}
   .choice p{font-size:15px!important;line-height:1.5!important;margin:3px 0!important}
-  #ending{background:transparent;align-items:flex-start;padding-top:14px}
-  #endText{max-width:860px;text-align:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55);background:rgba(30,20,60,.45);border-radius:20px;padding:12px 28px}
-  #endText .l{opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s;font-family:'Gowun Dodum',sans-serif;font-size:17px;line-height:1.6}
+  #ending{background:transparent;align-items:flex-start;justify-content:flex-start;padding:16px 0 0 18px}
+  #endText{max-width:440px;text-align:left;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55);background:rgba(30,20,60,.45);border-radius:0;padding:12px 28px;border:4px solid #ffe36b}
+  #endText .l{opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s;font-family:Galmuri11,monospace;font-size:15.5px;line-height:1.55}
   #endText .l.on{opacity:1;transform:none}
-  #endText .big{font-family:'Jua',sans-serif;font-size:28px;color:#ffe36b}
-  #endText .credit{font-family:'Jua',sans-serif;font-size:16px;color:#fff3c4;margin-top:2px}
+  #endText .big{font-family:Galmuri11,monospace;font-size:25px;color:#ffe36b;margin:2px 0}
+  #endText .credit{font-family:Galmuri11,monospace;font-size:16px;color:#fff3c4;margin-top:2px}
   #endBtns{opacity:0;transition:opacity 1s;position:absolute;right:24px;bottom:24px}
   #endBtns.on{opacity:1}
-  .pad{position:absolute;bottom:12px;width:120px;height:78px;border-radius:20px;border:4px solid rgba(43,33,64,.85);background:rgba(255,255,255,.55);
-       font-family:'Jua',sans-serif;font-size:22px;color:#2b2140;display:none;align-items:center;justify-content:center;z-index:4}
+  .pad{position:absolute;bottom:12px;width:120px;height:78px;border-radius:0;border:4px solid rgba(43,33,64,.85);background:rgba(255,255,255,.55);
+       font-family:Galmuri11,monospace;font-size:22px;color:#2b2140;display:none;align-items:center;justify-content:center;z-index:4}
   .pad.show{display:flex}
   .pad.on{background:rgba(255,212,59,.9)}
   #title{align-items:flex-start;padding-top:18px;background:rgba(20,14,40,.25)}
   #title .card{padding:18px 30px}
   #padJump{left:12px} #padSlide{right:12px}
-  #rot{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-family:'Jua',sans-serif;font-size:22px;text-align:center;z-index:9;background:#1b1530;padding:30px}
+  #rot{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-family:Galmuri11,monospace;font-size:22px;text-align:center;z-index:9;background:#1b1530;padding:30px}
   @media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
 </style>
 </head>
@@ -139,6 +149,6 @@
   <div class="pad" id="padSlide">숙이기</div>
 </div>
 <div id="rot">📱 폰을 가로로 돌려 주세요<br><small style="font-size:15px">가로로 해야 잘 보여요</small></div>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>
