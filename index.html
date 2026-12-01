@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>예빈 RUN : 나의 인생 연출 계획</title>
+<title>예빈 RUN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -75,10 +75,10 @@
   <!-- 타이틀 -->
   <div class="ov show" id="title">
     <div class="card">
-      <span class="tag">나의 인생 연출 계획 · 러닝 게임</span>
+      <span class="tag">나의 인생 연출 계획</span>
       <h1 id="tTitle">예빈 RUN</h1>
       <p id="tSub"></p>
-      <p class="small">점프: 스페이스 / ↑ / 화면 탭 (두 번 = 2단 점프) · 슬라이드: ↓ / 오른쪽 버튼 꾹</p>
+      <p class="small">점프는 스페이스나 화면 탭 (두 번 누르면 2단 점프)   숙이기는 ↓ 키나 오른쪽 버튼</p>
       <button class="btn" id="btnStart">▶ 연출 시작</button>
       <button class="btn alt" id="btnWhy">왜 러닝 게임일까?</button>
     </div>
@@ -87,9 +87,9 @@
   <!-- 연출 의도 -->
   <div class="ov" id="why">
     <div class="card">
-      <span class="tag">감독의 말 · 왜 이 형식인가</span>
+      <span class="tag">왜 하필 러닝 게임이냐면</span>
       <div class="rows" id="whyRows"></div>
-      <button class="btn" id="btnWhyClose">알겠어요, 달려볼게요!</button>
+      <button class="btn" id="btnWhyClose">좋아 달려 보자</button>
     </div>
   </div>
 
@@ -110,7 +110,7 @@
   <!-- 갈림길 -->
   <div class="ov" id="choice">
     <div class="card" style="max-width:840px">
-      <span class="tag">갈림길 · 지금의 나에게 가장 큰 고민</span>
+      <span class="tag">갈림길  요즘 제일 큰 고민</span>
       <h2 id="chTitle"></h2>
       <p id="chSub"></p>
       <div class="choices" id="chBox"></div>
@@ -121,9 +121,9 @@
   <div class="ov" id="fall">
     <div class="card">
       <span class="tag">잠깐 멈춤</span>
-      <h2 id="fallTitle">넘어졌어요</h2>
+      <h2 id="fallTitle">넘어졌다</h2>
       <p id="fallText"></p>
-      <button class="btn" id="btnUp">다시 일어나기 💪</button>
+      <button class="btn" id="btnUp">다시 일어나기</button>
     </div>
   </div>
 
@@ -136,9 +136,9 @@
   </div>
 
   <div class="pad" id="padJump">점프</div>
-  <div class="pad" id="padSlide">슬라이드</div>
+  <div class="pad" id="padSlide">숙이기</div>
 </div>
-<div id="rot">📱 휴대폰을 가로로 돌려주세요!<br><small style="font-size:15px">가로 화면에서 가장 잘 보여요</small></div>
+<div id="rot">📱 폰을 가로로 돌려 주세요<br><small style="font-size:15px">가로로 해야 잘 보여요</small></div>
 <script src="game.js"></script>
 </body>
 </html>

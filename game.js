@@ -155,13 +155,8 @@ const $ = id => document.getElementById(id);
 
 // 얼굴 이미지
 const FACES = {};
-// assets 폴더 안 → 없으면 저장소 맨 바깥에서 찾기 (업로드 방식 상관없이 작동)
-[['kid', 'face_kid.png'], ['student', 'face_student.png'], ['adult', 'face_adult.png']]
-  .forEach(([k, f]) => {
-    const i = new Image();
-    i.onerror = () => { if (!i.dataset.retry) { i.dataset.retry = 1; i.src = f; } };
-    i.src = 'assets/' + f; FACES[k] = i;
-  });
+[['kid', 'assets/face_kid.png'], ['student', 'assets/face_student.png'], ['adult', 'assets/face_adult.png']]
+  .forEach(([k, src]) => { const i = new Image(); i.src = src; FACES[k] = i; });
 FACES.office = FACES.adult;
 
 // 이모지 캐시
