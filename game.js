@@ -1,185 +1,269 @@
 /* =========================================================
    예빈 RUN : 나의 인생 연출 계획
    문구는 전부 아래 STORY 안에 있다. 여기만 고치면 게임 전체에 반영된다.
-   goal = 그 스테이지에서 먹어야 하는 개수. 먹어야만 큰다.
+   goal = 그 스테이지에서 먹어야 하는 개수 (먹어야만 큰다)
+   과거는 짧게 지나가고 미래는 길고 자세하게.
+   diary = 달리는 중에 뜨는 미래 일기 (at = 진행도)
    ========================================================= */
 const STORY = {
   title: '예빈 RUN',
   subtitle: '인생에는 되감기가 없다. 그래서 그냥 앞만 보고 달린다.',
 
   why: [
-    ['달리기', '러닝 게임은 멈출 수도 없고 뒤로 갈 수도 없다. 시간도 똑같다. 그래서 화면은 계속 앞으로만 간다.'],
-    ['먹기', '할머니 밥이랑 책이랑 친구들까지. 내가 먹고 겪은 것들이 게이지를 채운다.'],
-    ['장애물', '돌담이랑 영어랑 떨리는 목소리까지 전부 내가 진짜 부딪혔던 것들이다. 그래도 게임오버는 없다. 넘어지면 다시 일어나면 된다.'],
-    ['이벤트', '시기마다 진짜 있었던 일이나 앞으로 하고 싶은 일이 이벤트로 튀어나온다.'],
+    ['달리기', '러닝 게임은 멈출 수도 없고 뒤로 갈 수도 없다. 시간도 똑같다. 그래서 과거는 금방 지나가고 미래가 훨씬 길다.'],
+    ['먹기', '할머니 밥이랑 책이랑 자격증이랑 친구들까지. 먹어야만 큰다. 아무것도 안 하면 안 자란다.'],
+    ['장애물', '돌담이랑 영어랑 떨리는 목소리까지 전부 내가 진짜 부딪혔던 것들이다. 그래도 게임오버는 없다.'],
+    ['미래 일기', '미래 스테이지를 달리면 날짜가 적힌 일기가 뜬다. 언제 뭘 할지 구체적으로 적어 둔 내 계획이다.'],
+    ['선택', '중간중간 직접 고르는 순간이 있다. 고른 대로 미래가 조금씩 바뀐다.'],
     ['엔딩', '마지막엔 침대에 눕는다. 후회 없이 실컷 놀다 가는 엔딩이다.'],
   ],
 
   stages: [
+    /* ---------------- 과거 (짧게) ---------------- */
     {
-      key: 'kid', time: '과거', block: '🧒 어린 시절', name: '유치원생 예빈',
+      key: 'kid', bgi: 0, time: '과거', block: '🧒 어린 시절', name: '유치원생 예빈',
       sub: '할머니 할아버지 손에서 온 동네를 뛰어다니던 때',
-      goal: 150, speed: 500,
+      goal: 100, speed: 500,
       items: [['🍖','고기'],['🍚','할머니 밥'],['🥛','우유'],['🍎','사과'],['🩹','씩씩함']],
       low: '돌멩이', tall: '돌담', over: null,
       events: [
-        { at: 0.22, type: 'rain', title: '할머니가 밥 먹으래!', sub: '하늘에서 반찬이 쏟아진다', dur: 6,
+        { at: 0.3, type: 'rain', title: '할머니가 밥 먹으래!', sub: '하늘에서 반찬이 쏟아진다', dur: 5,
           items: [['🍚','할머니 밥'],['🍖','고기'],['🥚','계란'],['🥛','우유']] },
-        { at: 0.5, type: 'faint', title: '쿵!!', sub: '돌담에 걸려 넘어졌다' },
-        { at: 0.75, type: 'fever', title: '동네 달리기 대장', sub: '무릎 까져도 안 멈춘다 잠깐 무적', dur: 5 },
+        { at: 0.65, type: 'faint', title: '쿵!!', sub: '돌담에 걸려 넘어졌다' },
       ],
       story: () => ({
         title: '뛰다가 넘어지고 또 뛰던 아이',
         paras: [
           '엄마 아빠는 두 분 다 일을 하셨다. 그래서 나는 할머니 할아버지 손에서 컸다.',
-          '나는 진짜 가만히 있질 못하는 애였다. 길만 보이면 뛰었다. 무릎에 있는 흉터는 그때 생긴 건데 아직도 안 없어졌다.',
-          '한 번은 돌담에 걸려서 제대로 넘어졌다. 이마가 찢어져서 몇 바늘이나 꿰맸다. 그때 태어나서 처음으로 기절이란 걸 해 봤는데 무섭다는 생각보다 신기하다는 생각이 먼저 들었다.',
+          '나는 진짜 가만히 있질 못하는 애였다. 무릎에 있는 흉터는 그때 생긴 건데 아직도 안 없어졌다.',
+          '한 번은 돌담에 걸려 이마가 찢어져서 몇 바늘이나 꿰맸다. 태어나서 처음 기절해 봤는데 무섭기보다 신기했다.',
         ],
-        point: '다쳐도 신기하다고 생각하던 애였다. 넘어져도 다시 뛰는 건 그때부터 몸에 붙은 습관 같다.',
+        point: '넘어져도 다시 뛰는 건 그때부터 몸에 붙은 습관 같다. 이 습관을 앞으로도 계속 들고 간다.',
       }),
     },
     {
-      key: 'student', time: '과거', block: '👓 고등학생', name: '고등학생 예빈',
+      key: 'student', bgi: 1, time: '과거', block: '👓 고등학생', name: '고등학생 예빈',
       sub: '전교 1등 그리고 영어라는 약점',
-      goal: 160, speed: 530,
+      goal: 110, speed: 530,
       items: [['📚','책'],['🥇','전교 1등'],['✏️','연필'],['🔤','영어 단어'],['🎤','면접 연습']],
       low: '떨리는 목소리', tall: '수능', over: 'ENGLISH',
       events: [
-        { at: 0.2, type: 'fever', title: '전교 1등 모드!', sub: '잠깐 무적이다 다 먹어라', dur: 6 },
-        { at: 0.48, type: 'rain', title: '야자 끝나고 편의점', sub: '오늘 공부 끝 간식 타임', dur: 5,
-          items: [['🍙','삼각김밥'],['🥤','음료수'],['🍫','초코바'],['🍜','컵라면']] },
-        { at: 0.75, type: 'qte', title: '대학 면접 시작', sub: '목소리 떨림을 잡아라! 바늘이 초록색일 때 점프',
-          need: 3, tries: 6, jitter: 1, ok: '떨렸지만 합격!! 🎉', bonus: 2 },
+        { at: 0.3, type: 'fever', title: '전교 1등 모드!', sub: '잠깐 무적이다 다 먹어라', dur: 5 },
+        { at: 0.68, type: 'qte', title: '대학 면접 시작', sub: '목소리 떨림을 잡아라! 바늘이 초록색일 때 점프',
+          icon: '🎤', need: 3, tries: 6, jitter: 1, ok: '떨렸지만 합격!! 🎉', bonus: 2 },
       ],
       story: () => ({
         title: '목소리가 떨려도',
         paras: [
-          '지방에 살았지만 공부는 꽤 했다. 중학교 때는 전교 1등이었고 고등학교 때도 계속 상위권이었다.',
-          '근데 영어만큼은 진짜 안 됐다. 다른 과목보다 늘 점수가 낮았고 결국 수능에서 영어가 발목을 잡았다.',
-          '그래서 생기부로 중앙대 면접을 봤다. 나는 말을 길게 하면 목소리가 무조건 떨린다. 면접 날도 엄청 떨려서 나오자마자 망했다고 생각했다.',
-          '근데 붙었다. 지금 생각해 보면 그게 내 인생 첫 번째 고비였던 것 같다.',
+          '지방에 살았지만 공부는 꽤 했다. 중학교 땐 전교 1등이었고 고등학교 때도 계속 상위권이었다.',
+          '근데 영어만큼은 진짜 안 됐다. 결국 수능에서 영어가 발목을 잡았다.',
+          '그래서 생기부로 중앙대 면접을 봤다. 말을 길게 하면 목소리가 무조건 떨리는데 그날도 엄청 떨렸다. 망했다 싶었는데 붙었다.',
         ],
-        point: '약점이 있어도 끝까지 해 보면 된다. 떨리는 목소리로도 문은 열렸다.',
+        point: '약점이 있어도 끝까지 해 보면 문은 열린다. 이 경험이 앞으로 볼 면접들의 근거가 된다.',
       }),
     },
+    /* ---------------- 현재 ---------------- */
     {
-      key: 'adult', time: '현재', block: '🏫 대학생', name: '대학생 예빈',
-      sub: '소프트웨어학부 2학년 끝자락',
-      goal: 185, speed: 560,
+      key: 'adult', bgi: 2, time: '현재', block: '🏫 대학생', name: '대학생 예빈',
+      sub: '소프트웨어학부 2학년 끝자락 2026년 겨울',
+      goal: 140, speed: 560,
       items: [['💻','코딩'],['🎭','ACT 수업'],['🤝','친구들'],['🏠','기숙사'],['📈','학점'],['🍻','놀기']],
       low: '버그', tall: '시험 기간', over: '진로 고민',
       events: [
-        { at: 0.2, type: 'wobble', title: '술자리 이벤트 🍻', sub: '화면이 좀 흔들린다 조심', dur: 7,
+        { at: 0.22, type: 'wobble', title: '술자리 이벤트 🍻', sub: '화면이 좀 흔들린다 조심', dur: 6,
           items: [['🍻','짠'],['🍗','치킨'],['🍜','해장 라면']] },
-        { at: 0.5, type: 'rain', title: '학점 발표 날!', sub: '놀았는데 학점이 잘 나왔다 기숙사 합격', dur: 6,
+        { at: 0.5, type: 'rain', title: '학점 발표 날!', sub: '놀았는데 학점이 잘 나왔다 기숙사 합격', dur: 5,
           items: [['🅰️','A+'],['🏠','기숙사'],['📈','학점']] },
-        { at: 0.78, type: 'qte', title: '기말 프로젝트 마감 D-1', sub: '버그 잡기! 초록색일 때 점프', need: 3, tries: 6, jitter: 0.3,
-          ok: '제출 완료!! 밤새 놀 시간이다', bonus: 2 },
+        { at: 0.78, type: 'qte', title: '기말 프로젝트 마감 D-1', sub: '버그 잡기! 초록색일 때 점프', icon: '💻', need: 3, tries: 6, jitter: 0.3,
+          ok: '제출 완료!! 이제 진로 고민할 차례', bonus: 2 },
+      ],
+      diary: [
+        { at: 0.35, d: '2026.12 지금', t: '친구들이랑 노는 게 제일 좋다. 근데 요즘 진로 생각하면 좀 막막하다.' },
+        { at: 0.65, d: '2026.12 지금', t: '임베디드는 경쟁이 세고 보안은 자리가 적다. 그래도 둘 중 하나는 정해야 한다.' },
       ],
       story: () => ({
         title: '노는 것도 좋고 해내는 것도 좋고',
         paras: [
           '벌써 2학년이 거의 끝났다. 학교에도 많이 적응했고 친구도 많이 생겼다. 요즘은 ACT 수업 듣는 게 제일 재밌다.',
-          '솔직히 나는 노는 게 너무 좋다. 술도 아직 많이 마신다. 그래도 저번 학기에 학점을 잘 받아서 기숙사에 들어왔고 기숙사 생활이 생각보다 훨씬 재밌다.',
-          '문제는 진로다. 임베디드는 하고 싶은 사람이 너무 많고 보안은 뽑는 데가 별로 없다. 소프트웨어학부 전망도 생각보다 밝아 보이지 않아서 요즘 살짝 슬럼프가 왔다.',
-          '근데 이건 나만 그런 게 아니다. 전공 상관없이 요즘 청년이면 다 하는 고민이라고 생각한다.',
+          '솔직히 나는 노는 게 너무 좋다. 술도 아직 많이 마신다. 그래도 저번 학기에 학점을 잘 받아서 기숙사에 들어왔다.',
+          '문제는 진로다. 임베디드는 하고 싶은 사람이 너무 많고 보안은 뽑는 데가 별로 없다. 그래서 요즘 살짝 슬럼프가 왔다.',
+          '근데 이건 나만 그런 게 아니다. 요즘 청년이면 다 하는 고민이다. 그러니까 고민만 하지 말고 일단 하나 정해서 달려 보기로 했다.',
         ],
-        point: '놀면서도 학점은 챙겼다. 그러니까 진로도 어떻게든 해낼 수 있을 것 같다.',
+        point: '놀면서도 학점은 챙겼다. 그러니까 진로도 해낼 수 있다. 여기서부터는 내가 직접 고른 미래다.',
+      }),
+    },
+    /* ---------------- 미래 (길고 자세하게) ---------------- */
+    {
+      key: 'seeker', bgi: 7, time: '미래', block: '📝 취준생', name: '취준생 예빈',
+      sub: '2027년부터 2028년까지 3학년 4학년',
+      goal: 170, speed: 570,
+      items: null,
+      low: '서류 탈락', tall: '코딩 테스트', over: '불합격 메일', lowE: '📄', overE: '📧',
+      events: [
+        { at: 0.18, type: 'rain', title: o => o.sk1Title, sub: o => o.sk1Sub, dur: 5, items: o => o.sk1Items },
+        { at: 0.4, type: 'qte', title: o => o.sk2Title, sub: o => o.sk2Sub, icon: o => o.id === 'security' ? '🛡️' : '💡', need: 3, tries: 6, jitter: 0.5, ok: o => o.sk2Ok, bonus: 2 },
+        { at: 0.62, type: 'pick', id: 'company', title: '최종 합격이 두 군데 났다!', sub: '어디로 갈까?',
+          options: [
+            { label: '🏢 이름 있는 큰 회사', reply: '큰 회사에서 제대로 배워 보기로 했다. 시스템이 탄탄하다.' },
+            { label: '🚀 내가 하고 싶은 일 하는 회사', reply: '하고 싶은 일을 바로 할 수 있는 곳으로 골랐다. 일이 재밌다.' },
+          ] },
+        { at: 0.82, type: 'qte', title: '마지막 임원 면접', sub: '목소리가 또 떨린다! 초록색일 때 점프', icon: '🎤', need: 3, tries: 6, jitter: 1,
+          ok: '최종 합격!! 문자 받고 기숙사 바닥에서 굴렀다', bonus: 2 },
+      ],
+      diary: [
+        { at: 0.08, d: '2027.03', t: o => o.dia1 },
+        { at: 0.3, d: '2027.08', t: o => o.dia2 },
+        { at: 0.52, d: '2028.03', t: '4학년이다. 이력서를 처음 써 봤는데 쓸 게 생각보다 많아서 놀랐다. 2년 동안 진짜 열심히 했구나.' },
+        { at: 0.72, d: '2028.09', t: '서류 탈락 메일이 다섯 통째다. 그래도 괜찮다. 떨어진 건 회사지 내가 아니니까.' },
+        { at: 0.92, d: '2028.12', t: '면접 전날 거울 보고 10번 연습했다. 목소리 떨리는 건 이제 그냥 내 특징이다.' },
+      ],
+      story: (o, A) => ({
+        title: '고민 대신 하나씩 해치웠다',
+        paras: [
+          `3학년이 되자마자 ${o.name} 쪽으로 정했다. 고민은 충분히 했으니까 이제는 행동할 차례였다.`,
+          o.seekStory,
+          '4학년 가을엔 서류 탈락 메일이 계속 왔다. 근데 고등학교 때 영어 때문에 무너졌던 것처럼 무너지진 않았다. 이번엔 다른 무기가 많았으니까.',
+          A.company === 1 ? '최종 합격이 두 군데 났고 나는 하고 싶은 일을 바로 할 수 있는 회사를 골랐다. 연봉보다 재미가 먼저였다.'
+                          : '최종 합격이 두 군데 났고 나는 큰 회사를 골랐다. 처음엔 제대로 된 곳에서 기본기를 다지고 싶었다.',
+        ],
+        point: '대학원 대신 취업. 계획대로 갔다. 정해 놓고 하나씩 하니까 막막함이 사라졌다.',
       }),
     },
     {
-      key: 'office', time: '미래', block: '💼 회사원', name: '회사원 예빈',
-      sub: '취업 그리고 설레는 크리스마스',
-      goal: 185, speed: 590,
+      key: 'office', bgi: 3, time: '미래', block: '💼 회사원', name: '회사원 예빈',
+      sub: '2029년 첫 출근 그리고 설레는 크리스마스',
+      goal: 175, speed: 590,
       items: null,
-      low: '서류 탈락', tall: '취업 경쟁', over: '번아웃', lowE: '📄', overE: '🔥',
+      low: '야근', tall: '마감', over: '번아웃', lowE: '📄', overE: '🔥',
       events: [
-        { at: 0.18, type: 'rain', title: '첫 월급 날 💰', sub: '통장에 돈이 들어왔다 일단 소고기', dur: 5,
-          items: [['💰','첫 월급'],['🥩','소고기'],['🎁','엄마 아빠 선물']] },
-        { at: 0.45, type: 'qte', title: o => o.bossTitle, sub: o => o.bossSub,
+        { at: 0.15, type: 'rain', title: '첫 월급 날 💰', sub: '통장에 돈이 들어왔다 일단 할머니 용돈부터', dur: 5,
+          items: [['💰','첫 월급'],['🥩','소고기'],['🎁','할머니 선물']] },
+        { at: 0.38, type: 'qte', title: o => o.bossTitle, sub: o => o.bossSub, icon: o => o.id === 'security' ? '🛡️' : '🔧',
           need: 4, tries: 8, jitter: 0.4, ok: o => o.bossOk, bonus: 2 },
-        { at: 0.72, type: 'snow', title: '크리스마스이브 🎄', sub: '올해는 옆에 누가 있다', dur: 9,
+        { at: 0.58, type: 'pick', id: 'lead', title: '팀장님이 새 프로젝트 리더를 해 보래', sub: '입사 3년 차인데 괜찮을까?',
+          options: [
+            { label: '🙋 한다! 떨려도 해 본다', reply: '떨리는 목소리로 첫 회의를 열었다. 다들 끝까지 들어 줬다.' },
+            { label: '📚 아직은 더 배운다', reply: '1년만 더 배우고 하겠다고 했다. 팀장님이 그게 더 멋있다고 했다.' },
+          ] },
+        { at: 0.78, type: 'snow', title: '크리스마스이브 🎄', sub: '올해는 옆에 누가 있다', dur: 8,
           items: [['💕','설렘'],['🎁','선물'],['🎄','크리스마스']] },
       ],
-      story: o => ({
+      diary: [
+        { at: 0.05, d: '2029.01.02', t: '첫 출근. 사원증 사진이 진짜 이상하게 나왔다. 그래도 목에 거니까 기분이 이상하게 좋다.' },
+        { at: 0.28, d: '2029.07', t: '첫 코드 리뷰에서 지적을 12개 받았다. 다 고치고 나니까 내 코드가 훨씬 예뻐졌다.' },
+        { at: 0.5, d: '2031.03', t: o => o.dia3 },
+        { at: 0.7, d: '2031.11', t: '후배가 들어왔다. 진로 때문에 막막하다길래 나도 그랬다고 말해 줬다.' },
+      ],
+      story: (o, A) => ({
         title: '그리고 전설이 시작됐다',
         paras: [
-          '대학원은 처음부터 생각도 안 했다. 졸업하자마자 바로 취업 준비에 뛰어들었다. 서류 탈락 메일이 계속 와도 별로 안 무서웠다. 목소리 떨면서도 중앙대 면접 붙은 사람이 나니까. 최종 합격 문자 받은 날은 친구들이랑 밤새 마셨다.',
+          '첫 월급으로 할머니 할아버지한테 제일 먼저 용돈을 드렸다. 키워 주신 거에 비하면 진짜 아무것도 아니지만.',
           o.epic,
-          '책으로 배운 것보다 회사에서 몸으로 배운 게 훨씬 빨랐다. 요즘은 후배들이 진로 때문에 막막하다고 나한테 찾아온다. 그럼 나는 웃으면서 말해 준다. 나도 그랬어 일단 부딪혀 봐.',
-          '그리고 크리스마스이브. 눈이 엄청 오는 날 내 옆에 내 손 꼭 잡은 사람이 있다. 취업하면 무조건 연애할 거라고 기숙사에서 떠들던 2학년의 나한테 말해 주고 싶다. 진짜 됐다고.',
+          A.lead === 1 ? '리더 제안은 한 번 미뤘다. 대신 1년 동안 선배들 회의하는 걸 전부 받아 적었다. 다음 해에 리더를 맡았을 땐 하나도 안 떨렸다.'
+                       : '리더 제안은 바로 받았다. 첫 회의 때 목소리가 엄청 떨렸는데 다들 끝까지 들어 줬다. 떨려도 하는 사람이 결국 하는 사람이다.',
+          '그리고 크리스마스이브. 눈 오는 날 내 옆에 내 손 꼭 잡은 사람이 있었다. 취업하면 무조건 연애한다던 기숙사 시절의 나한테 말해 주고 싶다. 진짜 됐다고.',
         ],
-        point: '넘어지면서 크고 떨면서 도전하고 놀면서도 해냈다. 그게 다 쌓여서 지금 출근하는 내가 됐다.',
+        point: '책으로 배운 것보다 회사에서 몸으로 배운 게 훨씬 빨랐다. 고민하던 그 진로가 이제 내 일이 됐다.',
       }),
     },
     {
-      key: 'bride', time: '미래', block: '💍 결혼', name: '신부 예빈',
-      sub: '크리스마스에 손잡았던 그 사람이랑',
+      key: 'bride', bgi: 4, time: '미래', block: '💍 결혼', name: '신부 예빈',
+      sub: '2033년 봄 크리스마스에 손잡았던 그 사람이랑',
       goal: 150, speed: 550,
       items: [['💍','반지'],['💐','부케'],['🎂','웨딩 케이크'],['🥂','건배'],['💌','축하 편지']],
       low: '드레스 밟힘', tall: '하객 줄', over: '부케 쟁탈전', lowE: '👠', overE: '💐',
       events: [
-        { at: 0.15, type: 'rain', fx: 'petal', title: '신부 입장 💐', sub: '꽃잎이 쏟아진다 천천히 걸으라는데 뛰는 중', dur: 6,
+        { at: 0.15, type: 'rain', fx: 'petal', title: '신부 입장 💐', sub: '꽃잎이 쏟아진다 천천히 걸으라는데 뛰는 중', dur: 5,
           items: [['🌸','꽃잎'],['💐','부케'],['💍','반지']] },
-        { at: 0.45, type: 'qte', title: '혼인 서약 낭독', sub: '목소리가 또 떨린다! 초록색일 때 점프', need: 3, tries: 6, jitter: 1,
+        { at: 0.38, type: 'qte', title: '혼인 서약 낭독', sub: '목소리가 또 떨린다! 초록색일 때 점프', icon: '🎤', need: 3, tries: 6, jitter: 1,
           ok: '떨려도 끝까지 읽었다 💕', bonus: 2 },
-        { at: 0.75, type: 'wobble', title: '피로연 파티 🥂', sub: '기숙사 친구들이 다 왔다 오늘은 끝까지 간다', dur: 6,
+        { at: 0.6, type: 'wobble', title: '피로연 파티 🥂', sub: '기숙사 친구들이 다 왔다 오늘은 끝까지 간다', dur: 6,
           items: [['🥂','건배'],['🎂','케이크'],['🍖','갈비']] },
+        { at: 0.82, type: 'rain', title: '신혼집 집들이 🏠', sub: '친구들이 휴지랑 세제를 산더미로 들고 왔다', dur: 5,
+          items: [['🧻','휴지'],['🧴','세제'],['🍕','피자'],['🏠','우리 집']] },
+      ],
+      diary: [
+        { at: 0.05, d: '2032.12.24', t: '프러포즈는 내가 먼저 했다. 떨리는 목소리로. 이건 비밀이다.' },
+        { at: 0.3, d: '2033.04', t: '청첩장 돌리는데 기숙사 친구들 단톡방이 터졌다. 다들 축가 하겠다고 싸운다.' },
+        { at: 0.72, d: '2033.05', t: '신혼집 첫날. 둘 다 요리를 못해서 라면 끓여 먹었다. 그래도 제일 맛있는 라면이었다.' },
       ],
       story: () => ({
         title: '떨리는 목소리로 한 번 더',
         paras: [
-          '크리스마스에 손잡았던 그 사람이랑 결혼했다. 프러포즈는 사실 내가 먼저 했다. 이건 비밀이다.',
-          '결혼식 날 혼인 서약을 읽는데 역시나 목소리가 엄청 떨렸다. 근데 이번엔 하나도 안 창피했다. 떨리는 목소리로 중앙대도 붙고 회사도 붙은 사람이 나니까.',
+          '크리스마스에 손잡았던 그 사람이랑 결혼했다. 프러포즈는 사실 내가 먼저 했다.',
+          '혼인 서약을 읽는데 역시나 목소리가 엄청 떨렸다. 근데 이번엔 하나도 안 창피했다. 떨리는 목소리로 중앙대도 붙고 회사도 붙은 사람이 나니까.',
           '부케는 기숙사에서 같이 놀던 친구가 받았다. 그날 밤 우리는 대학생 때처럼 새벽까지 웃고 떠들었다.',
         ],
         point: '떨리는 건 약점이 아니었다. 진심일 때 나오는 내 목소리였다.',
       }),
     },
     {
-      key: 'traveler', time: '미래', block: '✈️ 세계 여행', name: '여행자 예빈',
-      sub: '여권에 도장 찍으러 간다',
+      key: 'traveler', bgi: 5, time: '미래', block: '✈️ 세계 여행', name: '여행자 예빈',
+      sub: '2045년 안식년 여권에 도장 찍으러 간다',
       goal: 175, speed: 580,
       items: [['✈️','비행기표'],['🗺️','지도'],['📸','사진'],['🧳','캐리어'],['🌍','새 나라']],
       low: '캐리어', tall: '비행기 연착', over: '영어 질문', lowE: '🧳', overE: '💬',
       events: [
         { at: 0.1, type: 'rain', title: '파리 도착 🇫🇷', sub: '에펠탑 앞에서 크루아상', dur: 5,
           items: [['🥐','크루아상'],['🧀','치즈'],['🍷','와인']] },
-        { at: 0.42, type: 'qte', title: '이집트 낙타 타기 🐪', sub: '낙타가 엄청 흔들린다! 초록색일 때 점프', need: 3, tries: 6, jitter: 0.7,
+        { at: 0.38, type: 'qte', title: '이집트 낙타 타기 🐪', sub: '낙타가 엄청 흔들린다! 초록색일 때 점프', icon: '🐪', need: 3, tries: 6, jitter: 0.7,
           ok: '피라미드 앞에서 인생샷 📸', bonus: 2 },
-        { at: 0.7, type: 'rain', fx: 'petal', title: '일본 온천 여행 ♨️', sub: '후지산 보면서 벚꽃 구경', dur: 6,
+        { at: 0.56, type: 'pick', id: 'next', title: '여행 마지막 한 곳만 더 갈 수 있다', sub: '어디로 갈까?',
+          options: [
+            { label: '🌌 아이슬란드 오로라', reply: '영하 15도에서 오로라를 봤다. 울었다. 추워서 운 건 아니다.' },
+            { label: '🏝️ 하와이 바다', reply: '하와이에서 서핑 배우다가 열 번 넘어졌다. 열한 번째에 섰다.' },
+          ] },
+        { at: 0.7, type: 'rain', fx: 'petal', title: '일본 온천 여행 ♨️', sub: '후지산 보면서 벚꽃 구경', dur: 5,
           items: [['🍣','초밥'],['🍵','녹차'],['🌸','벚꽃']] },
       ],
-      story: () => ({
+      diary: [
+        { at: 0.04, d: '2045.03', t: '회사에서 안식년을 받았다. 그날 바로 비행기 표부터 끊었다.' },
+        { at: 0.28, d: '2045.04 파리', t: '빵집 아저씨한테 영어로 말했는데 못 알아들었다. 손짓으로 하니까 바로 통했다.' },
+        { at: 0.5, d: '2045.06 카이로', t: '피라미드 앞에서 만난 브라질 할머니랑 친구 됐다. 번역기 없이 세 시간 떠들었다.' },
+        { at: 0.85, d: '2045.09 교토', t: '여권에 도장이 꽉 찼다. 영어는 여전히 못하는데 친구는 열두 명 생겼다.' },
+      ],
+      story: (o, A) => ({
         title: '여권에 도장이 모자라다',
         paras: [
-          '회사에서 오래 버텼더니 드디어 긴 휴가가 생겼다. 그날 바로 비행기 표부터 끊었다.',
-          '파리에서는 에펠탑 앞에서 크루아상을 먹었고 이집트에서는 피라미드 앞에서 낙타를 탔다. 일본에서는 후지산 보면서 온천에 들어갔다.',
-          '영어는 여전히 못한다. 근데 이상하게 다 통한다. 손짓 발짓이랑 웃는 얼굴이면 어디서든 친구가 생긴다. 고등학생 때 나한테 알려 주고 싶다. 영어 점수가 인생을 다 정하진 않는다고.',
+          '회사에서 오래 버텼더니 안식년이 생겼다. 파리에서는 에펠탑 앞에서 크루아상을 먹었고 이집트에서는 낙타를 탔고 일본에서는 후지산 보면서 온천에 들어갔다.',
+          A.next === 1 ? '마지막은 하와이였다. 서핑 배우다가 열 번 넘어지고 열한 번째에 섰다. 돌담에 넘어지던 어릴 때랑 똑같았다.'
+                       : '마지막은 아이슬란드였다. 영하 15도에서 오로라를 보는데 눈물이 났다. 여기까지 달려온 게 갑자기 실감 났다.',
+          '영어는 여전히 못한다. 근데 이상하게 다 통한다. 웃는 얼굴이면 어디서든 친구가 생긴다. 고등학생 때 나한테 알려 주고 싶다. 영어 점수가 인생을 다 정하진 않는다고.',
         ],
         point: '약점은 끝까지 약점이었다. 그래도 그게 나를 멈추게 하진 못했다.',
       }),
     },
     {
-      key: 'senior', time: '미래', block: '👵 노년', name: '할머니 예빈',
-      sub: '친구들이랑 노느라 바쁜 할머니',
+      key: 'senior', bgi: 6, time: '미래', block: '👵 노년', name: '할머니 예빈',
+      sub: '2070년대 친구들이랑 노느라 바쁜 할머니',
       goal: 150, speed: 500,
       items: [['🍵','차 한 잔'],['🍲','맛집'],['💐','꽃'],['🤝','친구'],['🎤','노래']],
       low: '허리 삐끗', tall: '계단', over: '잔소리', lowE: '🧶', overE: '💬',
       events: [
-        { at: 0.15, type: 'qte', title: '게이트볼 대회 결승 ⛳', sub: '공을 딱 맞춰라! 초록색일 때 점프', need: 3, tries: 6, jitter: 0.2,
+        { at: 0.15, type: 'qte', title: '게이트볼 대회 결승 ⛳', sub: '공을 딱 맞춰라! 초록색일 때 점프', icon: '⛳', need: 3, tries: 6, jitter: 0.2,
           ok: '우승!! 친구들이 헹가래 해 줬다', bonus: 2 },
-        { at: 0.45, type: 'wobble', title: '할머니들 노래방 🎤', sub: '탬버린 들고 2시간 연장', dur: 7,
+        { at: 0.38, type: 'pick', id: 'retire', title: '은퇴했다! 이제 뭐 하지?', sub: '할머니 예빈의 두 번째 직업',
+          options: [
+            { label: '💻 동네 어르신 코딩 교실', reply: '할머니들한테 스마트폰이랑 코딩을 가르친다. 다들 나보다 잘한다.' },
+            { label: '🍪 동네 애들 간식 할머니', reply: '할머니 할아버지가 나한테 해 주셨던 것처럼 동네 애들한테 간식을 쥐여 준다.' },
+          ] },
+        { at: 0.6, type: 'wobble', title: '할머니들 노래방 🎤', sub: '탬버린 들고 2시간 연장', dur: 6,
           items: [['🎤','노래'],['🎵','앵콜'],['🥁','탬버린']] },
-        { at: 0.75, type: 'rain', fx: 'petal', title: '봄 꽃놀이 🌸', sub: '친구들이랑 도시락 싸 들고', dur: 6,
+        { at: 0.82, type: 'rain', fx: 'petal', title: '봄 꽃놀이 🌸', sub: '친구들이랑 도시락 싸 들고', dur: 5,
           items: [['🌸','벚꽃'],['🍱','도시락'],['📸','단체 사진']] },
       ],
-      story: () => ({
+      diary: [
+        { at: 0.05, d: '2071.04', t: '기숙사 친구들 단톡방이 아직도 살아 있다. 오늘도 300개 쌓였다.' },
+        { at: 0.5, d: '2073.07', t: '친구들이랑 버스 한 대 빌려서 바다 갔다. 다 같이 발 담그고 사진 찍었다.' },
+        { at: 0.75, d: '2075.12.24', t: '크리스마스다. 혼자 아니다. 옆에 사람이 너무 많아서 시끄럽다.' },
+      ],
+      story: (o, A) => ({
         title: '할머니 예빈은 오늘도 바쁘다',
         paras: [
           '아이는 없다. 대신 친구가 많다. 기숙사 친구랑 회사 동기랑 여행에서 만난 친구까지 다 모이면 버스 한 대가 꽉 찬다.',
+          A.retire === 1 ? '은퇴하고 나서는 동네 애들 간식 할머니가 됐다. 일하러 나간 엄마 아빠 대신 나를 키워 주셨던 할머니 할아버지처럼.'
+                         : '은퇴하고 나서는 동네 어르신들한테 코딩을 가르친다. 소프트웨어학부 나온 게 이렇게 쓰일 줄은 몰랐다.',
           '아침엔 게이트볼 치고 점심엔 맛집 가고 저녁엔 노래방 간다. 아직도 술은 조금 마신다. 의사 선생님이 들으면 혼날 거다.',
-          '가끔 할머니 할아버지 생각이 난다. 일하러 나간 엄마 아빠 대신 나를 키워 주셨던 두 분처럼 나도 동네 애들한테 간식 쥐여 주는 할머니가 됐다.',
         ],
         point: '심심할 틈이 없는 인생이었다. 그거면 충분하다.',
       }),
@@ -194,9 +278,18 @@ const STORY = {
         id: 'embedded', em: '🔌', name: '임베디드 개발자',
         who: '내 코드로 진짜 기계를 움직이는 사람',
         hard: '하고 싶은 사람이 너무 많다',
-        plan: '경쟁이 세니까 프로젝트로 나만의 무기 만들기 → 취준 먼저 → 회사에서 실무 배우기',
-        epic: '입사 3년 차. 내가 짠 펌웨어가 들어간 기계가 지금도 전국에서 돌아가고 있다. 다들 포기한 절대 안 켜지는 보드를 밤새 붙잡고 결국 살려 낸 날 팀장님이 그랬다. 예빈 씨 없었으면 이 프로젝트 끝났다고.',
+        plan: '3학년 MCU 프로젝트 → 전기전자 수업 같이 듣기 → 4학년 졸업 작품 → 취업',
+        sk1Title: '3학년 여름방학 프로젝트 🔧', sk1Sub: '아두이노로 자동 화분 만들기 부품이 쏟아진다',
+        sk1Items: [['🔌','회로'],['🔧','납땜'],['💡','LED'],['🪴','화분']],
+        sk2Title: '졸업 작품 시연 날', sk2Sub: 'LED가 안 켜진다! 타이밍 맞춰 고쳐라',
+        sk2Ok: '켜졌다!! 교수님이 박수 쳐 주셨다',
+        dia1: '3학년 시작. 임베디드로 정했다. 전기전자 수업도 하나 같이 듣기로 했다. 회로가 생각보다 재밌다.',
+        dia2: '여름방학 내내 아두이노 붙잡고 있었다. 화분에 물 주는 기계를 만들었는데 진짜 물이 나왔다.',
+        dia3: '내가 짠 펌웨어가 들어간 기계가 처음 공장에 나갔다. 출근길에 괜히 한 번 더 보고 왔다.',
+        seekStory: '3학년 여름방학엔 아두이노로 자동 화분을 만들었고 4학년 졸업 작품 시연 날엔 LED가 안 켜져서 식은땀을 흘렸다. 결국 켜졌고 교수님이 박수를 쳐 주셨다.',
+        epic: '입사 3년 차. 내가 짠 펌웨어가 들어간 기계가 전국에서 돌아가고 있다. 다들 포기한 안 켜지는 보드를 밤새 붙잡고 살려 낸 날 팀장님이 그랬다. 예빈 씨 없었으면 이 프로젝트 끝났다고.',
         bossTitle: '절대 안 켜지는 보드', bossSub: '납땜 포인트에 딱 맞춰 점프! 4번 성공하면 살아난다', bossOk: '보드 살렸다!! 팀장님 감동',
+        seekerItems: [['🔌','회로'],['📘','회로이론'],['💾','펌웨어'],['🧪','실험'],['📝','이력서']],
         items: [['🔌','회로'],['🔧','납땜'],['🤖','로봇'],['💾','펌웨어'],['💼','실전 업무'],['💕','설렘']],
         vow: '내 코드로 세상을 움직이는 사람'
       },
@@ -204,9 +297,18 @@ const STORY = {
         id: 'security', em: '🛡️', name: '보안 전문가',
         who: '안 보이는 곳에서 사람들 일상을 지키는 사람',
         hard: '뽑는 데가 별로 없다',
-        plan: '자리가 적으니까 CPPG랑 BoB로 준비된 사람 되기 → 취준 먼저 → 회사에서 실무 배우기',
+        plan: '3학년 CPPG 따기 → 4학년 BoB 들어가기 → CTF 대회 → 취업',
+        sk1Title: 'CPPG 시험 공부 📜', sk1Sub: '개인정보보호 법 조항이 비처럼 쏟아진다',
+        sk1Items: [['📜','CPPG'],['📕','법 조항'],['🔐','개인정보'],['☕','카페인']],
+        sk2Title: 'BoB 최종 면접', sk2Sub: '보안 문제 3개 연속으로 맞혀라! 초록색일 때 점프',
+        sk2Ok: 'BoB 합격!! 기숙사에서 소리 질렀다',
+        dia1: '3학년 시작. 보안으로 정했다. 첫 목표는 CPPG. 법 조항 외우는 게 영어 단어보단 낫다.',
+        dia2: 'CPPG 붙었다. 다음은 BoB. 여름 내내 CTF 문제만 풀었더니 꿈에서도 플래그를 찾는다.',
+        dia3: '새벽에 들어온 공격을 막았다. 아무도 모르게 지나간 하루. 그게 내 일이다.',
+        seekStory: '3학년 때 CPPG를 땄고 여름 내내 CTF 문제만 풀었다. 4학년엔 BoB 최종 면접에서 목소리가 떨렸지만 문제는 다 맞혔다. 합격 문자를 받고 기숙사에서 소리를 질렀다.',
         epic: '입사 3년 차 새벽 3시. 회사 서버에 해킹 공격이 들어왔고 다들 얼어 있었다. 그때 조용히 노트북 연 게 나였다. 47분 만에 막았고 그 뒤로 회사에서 나는 방패 박예빈으로 불린다.',
         bossTitle: '새벽 3시 해킹 공격', bossSub: '공격이 들어오는 순간에 맞춰 점프! 4번 막으면 끝', bossOk: '47분 만에 막았다!! 방패 박예빈',
+        seekerItems: [['📜','CPPG'],['🛡️','BoB'],['🚩','CTF 플래그'],['🔐','암호'],['📝','이력서']],
         items: [['🔒','자물쇠'],['🛡️','방패'],['🔑','열쇠'],['🔍','분석'],['💼','실전 업무'],['💕','설렘']],
         vow: '사람들 일상을 지키는 사람'
       }
@@ -214,7 +316,7 @@ const STORY = {
   },
 
   // 엔딩: 침대에 누워서 조용히
-  ending: (o, stats) => [
+  ending: (o, stats, A) => [
     ['big', '할머니 예빈 오늘은 일찍 눕는다'],
     ['', '창밖이 조용하다. 오늘도 친구들이랑 실컷 웃었다.'],
     ['', stats.falls ? `이번 판에서 ${stats.falls}번 넘어졌고 ${stats.falls}번 다시 일어났다.`
@@ -222,6 +324,7 @@ const STORY = {
     ['', '돌담에 넘어져서 기절하고도 신기하다던 애가'],
     ['', '떨리는 목소리로 면접을 보고 혼인 서약을 읽고'],
     ['', `${o.vow}이 돼서 일하고 사랑하고 세계를 돌아다녔다.`],
+    ['', A.retire === 1 ? '마지막엔 동네 애들 간식 할머니로 살았다.' : '마지막엔 동네 어르신들 코딩 선생님으로 살았다.'],
     ['', '아이는 없었지만 심심할 틈이 없었다. 옆에는 늘 사람이 있었다.'],
     ['', '후회? 딱히 없다. 진짜 재밌게 살았다.'],
     ['', '그럼 이제 좀 자 볼까.'],
@@ -286,7 +389,7 @@ const $ = id => document.getElementById(id);
 const FACES = {};
 // assets 폴더 안 → 없으면 저장소 맨 바깥에서 찾기 (업로드 방식 상관없이 작동)
 [['kid', 'face_kid.png'], ['student', 'face_hs.png'], ['adult', 'face_uni.png'], ['office', 'face_adult.png'],
- ['traveler', 'face_mid.png'], ['senior', 'face_senior.png']]
+ ['traveler', 'face_mid.png'], ['senior', 'face_senior.png'], ['seeker', 'face_uni.png']]
   .forEach(([k, f]) => {
     const i = new Image();
     i.onerror = () => { if (!i.dataset.retry) { i.dataset.retry = 1; i.src = f; } };
@@ -307,28 +410,104 @@ function emo(e, size = 44) {
   return EMO[k];
 }
 
-/* ---------- 사운드 (WebAudio, 파일 없이) ---------- */
-let AC = null;
-function audio() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); }
-function tone(f, t0, dur, type = 'sine', vol = 0.15, f2) {
+/* ---------- 사운드 (WebAudio, 파일 없이 8비트 소리 합성) ---------- */
+let AC = null, MASTER = null, MUSIC = null, NOISE = null, MUTED = false;
+try { MUTED = localStorage.getItem('yebinMute') === '1'; } catch (e) {}
+function audio() {
+  if (!AC) { try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    MASTER = AC.createGain(); MASTER.gain.value = MUTED ? 0 : 1; MASTER.connect(AC.destination);
+    MUSIC = AC.createGain(); MUSIC.gain.value = 0.55; MUSIC.connect(MASTER);
+    NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch (e) {} }
+  if (AC && AC.state === 'suspended') AC.resume();
+}
+function tone(f, t0, dur, type = 'sine', vol = 0.15, f2, dest) {
   if (!AC) return;
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
   o.type = type; o.frequency.setValueAtTime(f, t);
   if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+  o.connect(g).connect(dest || MASTER); o.start(t); o.stop(t + dur + 0.02);
 }
+function noise(t0, dur, vol = 0.1, freq = 1200, q = 1, dest, f2) {
+  if (!AC) return;
+  const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime + t0;
+  s.buffer = NOISE; fl.type = 'bandpass'; fl.frequency.setValueAtTime(freq, t); fl.Q.value = q;
+  if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(fl).connect(g).connect(dest || MASTER); s.start(t); s.stop(t + dur + 0.02);
+}
+const arp = (fs, gap, dur, type, vol) => fs.forEach((f, i) => tone(f, i * gap, dur, type, vol));
+let combo = 0, comboT = 0;
 const SFX = {
   jump: () => tone(420, 0, 0.14, 'square', 0.06, 760),
-  jump2: () => tone(600, 0, 0.14, 'square', 0.06, 1100),
-  eat: () => { tone(1046, 0, 0.07, 'triangle', 0.12); tone(1568, 0.05, 0.09, 'triangle', 0.1); },
-  star: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.05, 0.12, 'triangle', 0.12)),
-  hit: () => tone(240, 0, 0.3, 'sawtooth', 0.12, 70),
-  // 띠롱띠롱 ✨
+  jump2: () => { tone(600, 0, 0.14, 'square', 0.06, 1100); noise(0, 0.12, 0.03, 3000, 2); },
+  land: () => noise(0, 0.07, 0.07, 300, 1),
+  step: () => noise(0, 0.03, 0.025, 1800, 3),
+  slide: () => noise(0, 0.3, 0.06, 2500, 1, null, 600),
+  eat: () => { const f = 880 * Math.pow(2, Math.min(combo, 14) / 12); tone(f, 0, 0.07, 'square', 0.05); tone(f * 1.5, 0.05, 0.09, 'square', 0.04); },
+  combo: () => arp([1047, 1319, 1568, 2093, 2637], 0.05, 0.12, 'square', 0.05),
+  star: () => arp([784, 988, 1175, 1568, 1976], 0.05, 0.14, 'triangle', 0.12),
+  hit: () => { tone(240, 0, 0.3, 'sawtooth', 0.1, 70); noise(0, 0.18, 0.12, 200, 0.8); },
+  warn: () => { tone(880, 0, 0.08, 'square', 0.04); tone(660, 0.1, 0.08, 'square', 0.04); },
+  click: () => tone(1200, 0, 0.05, 'square', 0.04, 900),
+  page: () => noise(0, 0.25, 0.05, 4000, 0.7, null, 1500),
+  type: () => noise(0, 0.02, 0.03, 3500, 4),
+  banner: () => arp([523, 659, 784, 1047], 0.07, 0.12, 'square', 0.05),
+  clear: () => { arp([523, 659, 784, 1047, 784, 1047, 1319], 0.09, 0.16, 'square', 0.06); tone(130, 0, 0.6, 'triangle', 0.1); },
   level: () => { [988, 1319, 988, 1319].forEach((f, i) => tone(f, i * 0.13, 0.16, 'triangle', 0.18));
                  [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.58 + i * 0.03, 0.7, 'sine', 0.09)); },
-  fall: () => [523, 440, 349].forEach((f, i) => tone(f, i * 0.15, 0.2, 'triangle', 0.12)),
+  fall: () => [523, 440, 349, 262].forEach((f, i) => tone(f, i * 0.15, 0.2, 'triangle', 0.12)),
+  // 이벤트별 소리
+  ev_rain: () => arp([1568, 1319, 1175, 1047, 1319, 1568, 2093], 0.06, 0.12, 'triangle', 0.08),
+  ev_fever: () => { tone(220, 0, 0.6, 'square', 0.06, 1760); arp([880, 1109, 1319, 1760], 0.08, 0.15, 'square', 0.05); },
+  ev_wobble: () => { tone(300, 0, 0.18, 'sine', 0.12, 700); tone(700, 0.18, 0.2, 'sine', 0.1, 250); },
+  hic: () => tone(500, 0, 0.12, 'sine', 0.1, 900),
+  ev_snow: () => [1319, 1319, 1319, 0, 1319, 1319, 1319, 0, 1319, 1568, 1047, 1175, 1319].forEach((f, i) => f && tone(f, i * 0.14, 0.2, 'triangle', 0.07)),
+  ev_petal: () => [523, 698, 698, 698, 0, 523, 784, 659, 698].forEach((f, i) => f && tone(f, i * 0.2, 0.3, 'sine', 0.08)),
+  ev_qte: () => { for (let i = 0; i < 12; i++) noise(i * 0.05, 0.05, 0.04 + i * 0.004, 900, 1); tone(196, 0.6, 0.3, 'square', 0.06); },
+  ev_pick: () => { tone(988, 0, 0.25, 'triangle', 0.1); tone(784, 0.28, 0.35, 'triangle', 0.1); },
+  qteOk: () => arp([784, 1175, 1568], 0.05, 0.1, 'square', 0.06),
+  qteBad: () => { tone(140, 0, 0.25, 'square', 0.07, 110); },
+  fanfare: () => { arp([523, 523, 523, 659, 0, 523, 659, 784], 0.1, 0.18, 'square', 0.06); tone(262, 0, 0.9, 'triangle', 0.1); },
+  faint: () => { tone(600, 0, 0.12, 'sine', 0.12, 1200); tone(1400, 0.2, 1.1, 'sine', 0.08, 200); },
+  wake: () => arp([1319, 1568, 2093], 0.1, 0.2, 'triangle', 0.08),
+  select: () => arp([659, 988], 0.06, 0.12, 'square', 0.06),
 };
+function evSound(type, fx) { const k = fx === 'petal' ? 'ev_petal' : 'ev_' + type; (SFX[k] || SFX.banner)(); }
+
+/* ---------- 8비트 배경음악 (스테이지마다 다른 곡) ---------- */
+const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
+const SONGS = {
+  kid:      { bpm: 160, root: 60, sc: MAJ, prog: [0, 4, 5, 3], mel: [4,,4,5,4,2,0,, 3,,3,4,3,1,6,, 5,4,2,4,5,7,5,, 4,2,1,2,0,,,] },
+  student:  { bpm: 144, root: 55, sc: MAJ, prog: [0, 5, 3, 4], mel: [0,2,4,7,6,4,2,4, 5,4,2,0,1,2,,, 0,2,4,7,9,7,6,4, 5,6,7,6,4,,,] },
+  adult:    { bpm: 128, root: 57, sc: MIN, prog: [0, 5, 2, 6], mel: [4,,2,3,4,,7,6, 4,,2,0,1,,,, 4,,2,3,4,,7,9, 8,7,6,4,,,,] },
+  seeker:   { bpm: 152, root: 62, sc: MAJ, prog: [3, 4, 2, 5], mel: [2,3,4,,4,5,6,, 7,6,4,2,4,,,, 2,3,4,,4,5,6,7, 9,7,6,4,7,,,] },
+  office:   { bpm: 156, root: 53, sc: MAJ, prog: [0, 3, 5, 4], mel: [0,,4,,5,4,2,0, 1,,5,,6,5,4,2, 0,,4,,5,4,7,, 6,5,4,1,0,,,] },
+  bride:    { bpm: 112, root: 58, sc: MAJ, prog: [0, 3, 0, 4], mel: [4,,,4,5,,4,, 7,,,6,4,,,, 4,,,4,5,,4,, 8,,,7,7,,,], soft: true },
+  traveler: { bpm: 168, root: 64, sc: MAJ, prog: [0, 4, 5, 3], mel: [7,6,4,6,7,,9,, 7,6,4,2,4,,,, 4,5,6,7,9,7,6,4, 2,4,5,4,0,,,] },
+  senior:   { bpm: 126, root: 60, sc: MAJ, prog: [0, 5, 1, 4], mel: [0,2,4,2,5,4,2,, 1,3,5,3,6,5,4,, 4,5,6,7,9,7,5,4, 2,4,1,,0,,,] },
+};
+let song = null, mStep = 0, mNext = 0;
+const nf = (S, deg, oct = 0) => 440 * Math.pow(2, (S.root + S.sc[((deg % 7) + 7) % 7] + 12 * (Math.floor(deg / 7) + oct) - 69) / 12);
+function playSong(k) { song = SONGS[k] || null; mStep = 0; if (AC) mNext = AC.currentTime + 0.1; }
+function musicTick() {
+  if (!AC || !song || state === 'ending') return;
+  const S = song, stepT = 60 / S.bpm / 2;
+  if (mNext < AC.currentTime) mNext = AC.currentTime + 0.05;
+  while (mNext < AC.currentTime + 0.2) {
+    const t0 = mNext - AC.currentTime, bar = Math.floor(mStep / 8) % 4, k = mStep % 8, ch = S.prog[bar];
+    const m = S.mel[mStep % 32];
+    if (m !== undefined) tone(nf(S, m, 1), t0, stepT * 1.6, S.soft ? 'triangle' : 'square', S.soft ? 0.07 : 0.035, null, MUSIC);
+    if (k % 4 === 0) tone(nf(S, ch, -1), t0, stepT * 3.5, 'triangle', 0.09, null, MUSIC);
+    tone(nf(S, ch + [0, 2, 4, 2][k % 4], 0), t0, stepT * 0.8, 'square', 0.014, null, MUSIC);
+    if (!S.soft) { if (k % 4 === 0) tone(150, t0, 0.12, 'sine', 0.12, 50, MUSIC); if (k % 2 === 1) noise(t0, 0.04, 0.025, 7000, 1, MUSIC); }
+    mStep++; mNext += stepT;
+  }
+}
+setInterval(musicTick, 40);
+function setMute(m) { MUTED = m; if (MASTER) MASTER.gain.value = m ? 0 : 1; try { localStorage.setItem('yebinMute', m ? '1' : '0'); } catch (e) {} const b = document.getElementById('btnMute'); if (b) b.textContent = m ? '🔇' : '🔊'; }
 
 /* ---------- 게임 상태 ---------- */
 let state = 'title';   // title | play | levelup | card | choice | fall | ending
@@ -339,6 +518,7 @@ let speed = 330, bgX = 0, dist = 0, nextSpawn = 0, T = 0, banner = 0, flash = 0,
 let objs = [], pops = [], parts = [];
 const P = { y: GROUND, vy: 0, jumps: 0, slide: false, inv: 0, run: 0 };
 let morphed = false;
+let ANS = {}, diaryIdx = 0, diary = null;
 let ev = null, evIdx = 0, evBanner = null, bandage = false, snowOn = false, petalOn = false, snowP = [];
 const val = x => typeof x === 'function' ? x(picked || STORY.choice.options[0]) : x;
 
@@ -348,6 +528,7 @@ const BODY = { // 스테이지별 체형 (성장!)
   adult:   { s: 1.0,  leg: 48, torso: 52, head: 88 },
   office:  { s: 1.0,  leg: 48, torso: 54, head: 88 },
   bride:   { s: 1.0,  leg: 48, torso: 54, head: 88 },
+  seeker:  { s: 1.0,  leg: 48, torso: 52, head: 88 },
   traveler:{ s: 1.0,  leg: 48, torso: 56, head: 88 },
   senior:  { s: 0.95, leg: 44, torso: 54, head: 88 },
   friend:  { s: 0.86, leg: 44, torso: 52, head: 64 },
@@ -358,8 +539,8 @@ const LAST = STORY.stages.length - 1;
 const key = () => STORY.stages[st].key;
 
 function itemsNow() {
-  const S = STORY.stages[st];
-  return S.items || (picked ? picked.items : STORY.choice.options[0].items);
+  const S = STORY.stages[st], o = picked || STORY.choice.options[0];
+  return S.items || (S.key === 'seeker' ? o.seekerItems : o.items);
 }
 
 function startStage(i) {
@@ -367,6 +548,7 @@ function startStage(i) {
   speed = S.speed; growth = 0; hp = 100; objs = []; pops = []; parts = [];
   nextSpawn = dist + 500; banner = 2.6; P.y = GROUND; P.vy = 0; P.jumps = 0; P.inv = 0;
   evIdx = 0; ev = null; evBanner = null; snowOn = false; petalOn = false; snowP = [];
+  diaryIdx = 0; diary = null; combo = 0; playSong(STORY.stages[i].key); SFX.banner();
   state = 'play';
 }
 
@@ -386,8 +568,9 @@ function addEvItem(list) {
 /* ---------- 이벤트 ---------- */
 const EV_SFX = () => [659, 784, 988, 1319].forEach((f, i) => tone(f, i * 0.08, 0.18, 'square', 0.07));
 function startEvent(e) {
-  const E = { ...e, title: val(e.title), sub: val(e.sub), ok: val(e.ok), t: 0, spawnT: 0 };
-  ev = E; EV_SFX();
+  const E = { ...e, title: val(e.title), sub: val(e.sub), ok: val(e.ok), icon: val(e.icon), items: val(e.items), t: 0, spawnT: 0 };
+  ev = E; evSound(e.type, e.fx);
+  if (e.type === 'pick') { state = 'pick'; P.y = GROUND; P.vy = 0; E.chosen = -1; E.doneT = 0; return; }
   if (e.type === 'qte') {
     state = 'qte'; Object.assign(E, { hits: 0, tried: 0, n: 0, dir: 1, z: 0.3 + Math.random() * 0.4, zw: 0.17, msg: '', msgT: 0, done: false, doneT: 0 });
     P.y = GROUND; P.vy = 0;
@@ -399,16 +582,20 @@ function startEvent(e) {
   if (e.type === 'snow') snowOn = true;
   if (e.fx === 'petal') { petalOn = true; snowP = []; }
 }
+function pickChoose(i) {
+  const E = ev; if (!E || E.chosen >= 0) return;
+  E.chosen = i; E.doneT = 0; ANS[E.id] = i; SFX.select(); growth += 4; burst(i ? 650 : 310, 300, '#ffe36b', 16);
+}
 function qteHit() {
   const E = ev; if (!E || E.done) return;
   E.tried++;
   if (Math.abs(E.n - E.z) < E.zw / 2) {
-    E.hits++; SFX.eat(); E.msg = ['좋아!', '오 나이스', '그렇지!', '완벽'][E.hits % 4]; burst(480, 300, '#8be0c6', 14);
+    E.hits++; SFX.qteOk(); E.msg = ['좋아!', '오 나이스', '그렇지!', '완벽'][E.hits % 4]; burst(480, 300, '#8be0c6', 14);
     E.z = 0.2 + Math.random() * 0.6;
-  } else { SFX.hit(); E.msg = ['삐끗!', '아 떨려', '다시!'][E.tried % 3]; flash = 0.25; }
+  } else { SFX.qteBad(); E.msg = ['삐끗!', '아 떨려', '다시!'][E.tried % 3]; flash = 0.25; }
   E.msgT = 0.7;
   if (E.hits >= E.need || E.tried >= E.tries) {
-    E.done = true; E.doneT = 0; growth += E.bonus * 3; SFX.level();
+    E.done = true; E.doneT = 0; growth += E.bonus * 3; SFX.fanfare();
     pops.push({ x: 480, y: 150, txt: '+성장 보너스', life: 1.6 });
   }
 }
@@ -456,6 +643,7 @@ function spawn() {
 /* ---------- 입력 ---------- */
 function jump() {
   if (state === 'qte') { audio(); qteHit(); return; }
+  if (state === 'pick') return;
   if (state !== 'play') return;
   audio();
   if (P.jumps === 0) { P.vy = -830; P.jumps = 1; SFX.jump(); P.slide = false; }
@@ -465,10 +653,15 @@ let slideKey = false, slidePad = false;
 addEventListener('keydown', e => {
   if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); if (!e.repeat) jump(); }
   if (['ArrowDown', 'KeyS'].includes(e.code)) { e.preventDefault(); slideKey = true; }
+  if (state === 'pick') { if (['ArrowLeft', 'KeyA', 'Digit1'].includes(e.code)) pickChoose(0); if (['ArrowRight', 'KeyD', 'Digit2'].includes(e.code)) pickChoose(1); }
+  if (e.code === 'KeyM') setMute(!MUTED);
   if (e.code === 'Enter') { const b = document.querySelector('.ov.show .btn'); if (b) b.click(); }
 });
 addEventListener('keyup', e => { if (['ArrowDown', 'KeyS'].includes(e.code)) slideKey = false; });
-cv.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+cv.addEventListener('pointerdown', e => { e.preventDefault(); audio();
+  if (state === 'pick') { const r = cv.getBoundingClientRect(); pickChoose((e.clientX - r.left) / r.width < 0.5 ? 0 : 1); return; }
+  jump(); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.btn,.choice')) { audio(); SFX.click(); } }, true);
 $('padJump').addEventListener('pointerdown', e => { e.preventDefault(); $('padJump').classList.add('on'); jump(); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
   $('padJump').addEventListener(ev, () => $('padJump').classList.remove('on'));
@@ -494,9 +687,11 @@ $('btnGrow').onclick = () => {
   if (st === LAST) { openEnding(); return; }
   grow();
 };
+$('btnMute').textContent = MUTED ? '🔇' : '🔊';
+$('btnMute').onclick = e => { e.stopPropagation(); audio(); setMute(!MUTED); };
 $('btnAgain').onclick = () => { show('title'); state = 'title'; st = 0; };
 
-function resetAll() { picked = null; eaten = 0; falls = 0; dist = 0; bandage = false; }
+function resetAll() { picked = null; eaten = 0; falls = 0; dist = 0; bandage = false; ANS = {}; }
 
 function openChoice() {
   state = 'choice';
@@ -510,7 +705,7 @@ function openChoice() {
     </div>`).join('');
   $('chBox').querySelectorAll('.choice').forEach(d => d.onclick = () => {
     audio(); picked = C.options[+d.dataset.i];
-    STORY.stages[3].name = `회사원 예빈 (${picked.name.split(' ')[0]})`;
+    STORY.stages.find(x => x.key === 'office').name = `회사원 예빈 (${picked.name.split(' ')[0]})`;
     grow();
   });
   show('choice');
@@ -519,7 +714,7 @@ function openChoice() {
 function openEnding() {
   state = 'ending'; T = 0;
   show('ending');
-  const lines = STORY.ending(picked || STORY.choice.options[0], { falls, eaten });
+  const lines = STORY.ending(picked || STORY.choice.options[0], { falls, eaten }, ANS);
   $('endLines').innerHTML = lines.map(([c, t]) => `<div class="l ${c}">${t}</div>`).join('');
   const ls = [...document.querySelectorAll('#endLines .l')];
   ls.forEach((l, i) => setTimeout(() => l.classList.add('on'), 1500 + i * 2300));
@@ -570,8 +765,9 @@ function update(dt) {
     if (E.msgT > 0) E.msgT -= dt;
     return;
   }
+  if (state === 'pick') { const E = ev; P.run += dt * 0.3; if (E.chosen >= 0 && (E.doneT += dt) > 2.8) { ev = null; state = 'play'; P.inv = 1.5; } return; }
   if (state === 'faint') {
-    const E = ev; E.t += dt;
+    const E = ev; E.t += dt; if (!E.zz && E.t > 1.4) { E.zz = true; SFX.faint(); } if (!E.wk && E.t > 3.9) { E.wk = true; SFX.wake(); }
     if (E.t < 1) { bgX += speed * dt; P.run += dt; }
     if (E.t > 1 && !E.boom) { E.boom = true; SFX.hit(); flash = 0.8; burst(220, GROUND - 120, '#fff', 20); }
     if (E.t > 5) { ev = null; state = 'play'; P.inv = 2; bandage = true; growth += 3; hp = 100;
@@ -584,6 +780,12 @@ function update(dt) {
   // 이벤트 시작 체크
   if (!ev && S.events && evIdx < S.events.length && growth >= S.events[evIdx].at * S.goal) { startEvent(S.events[evIdx++]); if (state !== 'play') return; }
   if (evBanner && (evBanner.t -= dt) <= 0) evBanner = null;
+  // 미래 일기
+  if (S.diary && diaryIdx < S.diary.length && growth >= S.diary[diaryIdx].at * S.goal && !diary) { const D = S.diary[diaryIdx++]; diary = { d: D.d, t: val(D.t), life: 7, shown: 0 }; }
+  if (diary) { const before = Math.floor(diary.shown); diary.shown += dt * 22; diary.life -= dt; if (Math.floor(diary.shown) > before && diary.shown < diary.t.length + 1 && Math.floor(diary.shown) % 2 === 0) SFX.type(); if (diary.life <= 0) diary = null; }
+  if (comboT > 0 && (comboT -= dt) <= 0) combo = 0;
+  if (hp < 25 && Math.floor(T) !== Math.floor(T - dt)) SFX.warn();
+  if (ev && ev.type === 'wobble' && Math.floor(T * 1.4) % 3 === 0 && Math.floor((T - dt) * 1.4) % 3 !== 0) SFX.hic();
   if (ev) {
     ev.t += dt;
     if (ev.items && (ev.spawnT -= dt) <= 0) { addEvItem(ev.items); ev.spawnT = ev.type === 'rain' ? 0.26 : 0.4; }
@@ -598,9 +800,13 @@ function update(dt) {
     snowP.forEach(f => { f.y += f.v * dt; f.x -= sp * 0.15 * dt; if (f.x < 0) f.x += W; }); snowP = snowP.filter(f => f.y < GROUND + 10); }
 
   // 플레이어
+  const wasSlide = P.slide;
   P.slide = (slideKey || slidePad) && P.y >= GROUND - 1;
+  if (P.slide && !wasSlide) SFX.slide();
+  const airBefore = P.y < GROUND - 1;
   P.vy += 2400 * dt; P.y += P.vy * dt;
-  if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; P.jumps = 0; }
+  if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; P.jumps = 0; if (airBefore) SFX.land(); }
+  if (!P.slide && P.y >= GROUND && Math.floor(P.run * 15 / Math.PI) !== Math.floor((P.run - dt) * 15 / Math.PI)) SFX.step();
   if (P.inv > 0) P.inv -= dt;
 
   hp -= 3.6 * dt;
@@ -615,7 +821,8 @@ function update(dt) {
       if ((cx - o.x) ** 2 + (cy - o.y) ** 2 < 24 * 24) {
         o.dead = true; eaten++;
         if (o.star) { growth += 3; hp = Math.min(100, hp + 20); SFX.star(); burst(o.x, o.y, '#ffe36b', 18); }
-        else { growth += (ev && ev.type === 'fever') ? 2 : 1; hp = Math.min(100, hp + 3); SFX.eat(); burst(o.x, o.y, '#fff6c8', 6); }
+        else { growth += (ev && ev.type === 'fever') ? 2 : 1; hp = Math.min(100, hp + 3); combo++; comboT = 1.2; SFX.eat();
+          if (combo % 10 === 0) { SFX.combo(); pops.push({ x: 220, y: P.y - 200, txt: `${combo} 콤보!`, life: 1 }); } burst(o.x, o.y, '#fff6c8', 6); }
         pops.push({ x: o.x, y: o.y - 20, txt: '+' + o.name, life: 0.8 });
       }
     } else if (o.t === 'obs' && P.inv <= 0) {
@@ -630,7 +837,7 @@ function update(dt) {
   objs = objs.filter(o => o.x > -260 && !o.dead);
 
   if (growth >= S.goal) {
-    state = 'clear'; lvT = 0; ev = null; evBanner = null; petalOn = false; SFX.star(); burst(170, P.y - 80, '#ffe36b', 30);
+    state = 'clear'; lvT = 0; ev = null; evBanner = null; petalOn = false; diary = null; SFX.clear(); burst(170, P.y - 80, '#ffe36b', 30);
     P.y = GROUND; P.vy = 0; objs = [];
   } else if (hp <= 0) {
     hp = 0; state = 'fall'; SFX.fall();
@@ -642,7 +849,7 @@ function update(dt) {
 function openStory() {
   state = 'story';
   const S = STORY.stages[st], o = picked || STORY.choice.options[0];
-  const d = S.story(o);
+  const d = S.story(o, ANS); SFX.page();
   $('stTag').textContent = `CHAPTER ${st + 1}  ${S.name} 통과!`;
   $('stBlocks').innerHTML = STORY.stages.map((x, i) =>
     `<span class="blk ${i < st ? 'done' : i === st ? 'now' : ''}">${i <= st ? x.block : '❔ ???'}</span>`).join('<i>→</i>');
@@ -682,6 +889,7 @@ function drawChar(k, t, air, opt = {}) {
     student: { top: '#1f2a5a', topD: '#151d40', leg: SKIN, sock: '#ffffff', shoe: '#2a2220', sole: '#555', sleeve: '#1f2a5a' },
     adult:   { top: '#7b7b84', topD: '#5d5d64', leg: '#3e64a8', sock: null, shoe: '#f4f4f4', sole: '#c9c9c9', sleeve: '#7b7b84' },
     office:  { top: '#2b2d33', topD: '#1c1d22', leg: '#2b2d33', sock: null, shoe: '#151515', sole: '#444', sleeve: '#2b2d33' },
+    seeker:  { top: '#23262e', topD: '#15171c', leg: SKIN, sock: null, shoe: '#111111', sole: '#444', sleeve: '#23262e' },
     bride:   { top: '#fffaf3', topD: '#eee3d6', leg: SKIN, sock: null, shoe: '#f6efff', sole: '#ddd', sleeve: SKIN },
     traveler:{ top: '#2bb3a3', topD: '#1f8f82', leg: '#c8a878', sock: null, shoe: '#ffffff', sole: '#ccc', sleeve: '#2bb3a3' },
     senior:  { top: '#a07cc5', topD: '#7f5ea6', leg: '#6b5d52', sock: null, shoe: '#d9c2a3', sole: '#b39d80', sleeve: '#a07cc5' },
@@ -771,6 +979,12 @@ function drawChar(k, t, air, opt = {}) {
     ctx.fillStyle = O.top; rr(-19, neck, 38, TO + 3, 12); fillOut();
     ctx.fillStyle = O.topD; rr(-12, neck + TO * 0.55, 24, 11, 5); ctx.fill();
     ctx.strokeStyle = '#ddd'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-4, neck + 2); ctx.lineTo(-5, neck + 15); ctx.moveTo(4, neck + 2); ctx.lineTo(5, neck + 15); ctx.stroke();
+  } else if (k === 'seeker') { // 면접 정장
+    ctx.fillStyle = '#23262e'; ctx.beginPath(); ctx.moveTo(-16, hip - 6); ctx.lineTo(16, hip - 6); ctx.lineTo(18, hip + 16); ctx.lineTo(-18, hip + 16); ctx.closePath(); fillOut();
+    ctx.fillStyle = O.top; rr(-18, neck, 36, TO + 1, 7); fillOut();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-9, neck); ctx.lineTo(9, neck); ctx.lineTo(0, neck + 22); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-9, neck); ctx.lineTo(-3, neck + 9); ctx.lineTo(-12, neck + 6); ctx.closePath(); ctx.moveTo(9, neck); ctx.lineTo(3, neck + 9); ctx.lineTo(12, neck + 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ccc'; ctx.beginPath(); ctx.arc(0, neck + 30, 1.6, 0, 7); ctx.fill();
   } else if (k === 'bride') {
     const sw2 = air || opt.stand ? 0 : Math.sin(t * 13) * 5;
     ctx.fillStyle = O.top; ctx.beginPath(); // 드레스 치마
@@ -815,6 +1029,7 @@ function drawChar(k, t, air, opt = {}) {
   }
 
   const hand = drawArm(true);
+  if (k === 'seeker') { ctx.fillStyle = '#3a7bd5'; rr(hand[0] - 4, hand[1] - 2, 20, 26, 2); fillOut(2); ctx.fillStyle = '#fff'; ctx.fillRect(hand[0] + 1, hand[1] + 4, 10, 2); ctx.fillRect(hand[0] + 1, hand[1] + 9, 10, 2); }
   if (k === 'bride') { [['#ffffff', -6, -3], ['#ffc0d6', 5, -4], ['#ffffff', 0, 5], ['#f7a8c4', -5, 6], ['#ffffff', 6, 6]].forEach(([c, fx, fy]) => {
       ctx.fillStyle = c; ctx.beginPath(); ctx.arc(hand[0] + fx, hand[1] + 4 + fy, 5.5, 0, 7); ctx.fill(); ctx.strokeStyle = '#d98aa8'; ctx.lineWidth = 1; ctx.stroke(); });
     ctx.fillStyle = '#7bbf6a'; ctx.beginPath(); ctx.ellipse(hand[0] - 8, hand[1] + 12, 5, 2.5, 0.6, 0, 7); ctx.fill(); }
@@ -881,7 +1096,7 @@ function drawCartoonHead(k, neck, HW) {
   if (k !== 'groom') { ctx.strokeStyle = '#8a6a4a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-r * 0.32, cy - 1, r * 0.2, 0, 7); ctx.moveTo(r * 0.52, cy - 1); ctx.arc(r * 0.32, cy - 1, r * 0.2, 0, 7); ctx.stroke(); }
 }
 function drawBuddies() { // 결혼식엔 신랑, 노년엔 친구들이 같이 뛴다
-  const k = key(), still = state === 'qte' || state === 'faint';
+  const k = key(), still = state === 'qte' || state === 'faint' || state === 'pick';
   const list = k === 'bride' ? [['groom', 92]] : k === 'senior' ? [['friend2', 40], ['friend', 100]] : [];
   list.forEach(([b, x], i) => {
     const s = BODY[b].s; ctx.save(); ctx.translate(x, GROUND); ctx.scale(s, s);
@@ -909,7 +1124,7 @@ function drawPlayer() {
     }
     let bounce = 0; if (state === 'levelup') bounce = -Math.abs(Math.sin(lvT * 9)) * 30;
     ctx.translate(170, P.y + bounce); ctx.scale(s, s);
-    drawChar(k, P.run, P.y < GROUND - 1 || state === 'levelup' || state === 'clear', { stand: state === 'qte' });
+    drawChar(k, P.run, P.y < GROUND - 1 || state === 'levelup' || state === 'clear', { stand: state === 'qte' || state === 'pick' });
   }
   ctx.restore(); ctx.globalAlpha = 1;
 }
@@ -923,13 +1138,14 @@ const THEMES = [
   { sky: ['#ffc9dc', '#fff4f8'], ground: '#9fd88f', groundD: '#7cbf6c', dirt: '#f7c9d9' },
   { sky: ['#7cc3ff', '#e6f5ff'], ground: '#cdb27e', groundD: '#b3955f', dirt: '#e8d4a6' },
   { sky: ['#ffae84', '#ffe9c9'], ground: '#8fcf7a', groundD: '#6fb35d', dirt: '#c9a26b' },
+  { sky: ['#9fd4ff', '#eef8ff'], ground: '#a9a9b8', groundD: '#8d8da0', dirt: '#c8c8d6' },
 ];
 const REGIONS = [ // 여행 스테이지: 파리 → 이집트 → 일본
   { sky: ['#7cc3ff', '#e6f5ff'], ground: '#b9b2a6', groundD: '#9b9488', dirt: '#d8d1c4' },
   { sky: ['#ffb45e', '#fff0c9'], ground: '#e6c27f', groundD: '#cfa760', dirt: '#f3dca8' },
   { sky: ['#9ec9ff', '#ffe6f0'], ground: '#a7d394', groundD: '#86b873', dirt: '#f3c4d6' },
 ];
-const region = () => Math.min(2, Math.floor(growth / STORY.stages[5].goal * 3));
+const region = () => Math.min(2, Math.floor(growth / STORY.stages.find(x => x.key === 'traveler').goal * 3));
 function cloud(x, y, s) { ctx.beginPath(); ctx.arc(x, y, 22 * s, 0, 7); ctx.arc(x + 24 * s, y - 10 * s, 26 * s, 0, 7); ctx.arc(x + 50 * s, y, 20 * s, 0, 7); ctx.fill(); }
 function skyColors(si) { return si === 5 ? REGIONS[region()] : THEMES[si]; }
 function farObj(si, x, n) {
@@ -983,6 +1199,13 @@ function farObj(si, x, n) {
         else if (n % 3 === 1) { ctx.fillStyle = '#e8433a'; ctx.fillRect(x + 70, GROUND - 150, 12, 150); ctx.fillRect(x + 170, GROUND - 150, 12, 150); rr(x + 50, GROUND - 165, 152, 14, 6); ctx.fill(); ctx.fillRect(x + 62, GROUND - 130, 128, 9); }
         else { ctx.fillStyle = '#ffb7d0'; ctx.beginPath(); ctx.arc(x + 130, GROUND - 100, 52, 0, 7); ctx.fill(); ctx.fillStyle = '#8b5e3c'; ctx.fillRect(x + 124, GROUND - 52, 12, 52); }
       }
+    } else if (si === 7) { // 취준생: 도서관이랑 회사 건물
+      if (n % 3 === 0) { ctx.fillStyle = '#c9715a'; ctx.fillRect(x + 10, GROUND - 190, 220, 190); ctx.fillStyle = '#a95a45'; ctx.fillRect(x + 4, GROUND - 200, 232, 14);
+        ctx.fillStyle = '#fff6dc'; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) ctx.fillRect(x + 28 + c * 50, GROUND - 170 + r * 50, 28, 32);
+        ctx.fillStyle = '#2b2140'; ctx.fillRect(x + 70, GROUND - 236, 100, 32); ctx.fillStyle = '#fff'; ctx.font = '20px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('도서관', x + 120, GROUND - 213); }
+      else if (n % 3 === 1) { ctx.fillStyle = '#7fb069'; ctx.beginPath(); ctx.arc(x + 130, GROUND - 90, 50, 0, 7); ctx.fill(); ctx.fillStyle = '#8b5e3c'; ctx.fillRect(x + 124, GROUND - 50, 12, 50); }
+      else { ctx.fillStyle = '#6f9ccf'; ctx.fillRect(x + 50, GROUND - 280, 150, 280); ctx.fillStyle = '#bfe0ff'; for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) ctx.fillRect(x + 62 + c * 35, GROUND - 266 + r * 30, 24, 18);
+        ctx.fillStyle = '#ff6b3d'; ctx.fillRect(x + 60, GROUND - 120, 130, 28); ctx.fillStyle = '#fff'; ctx.font = '18px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('신입 채용', x + 125, GROUND - 100); }
     } else if (si === 6) { // 노을 공원
       if (n % 3 === 0) { ctx.fillStyle = '#6fae5f'; ctx.beginPath(); ctx.arc(x + 120, GROUND - 110, 60, 0, 7); ctx.arc(x + 80, GROUND - 90, 40, 0, 7); ctx.fill(); ctx.fillStyle = '#8b5e3c'; ctx.fillRect(x + 113, GROUND - 60, 14, 60); }
       else if (n % 3 === 1) { // 정자
@@ -1033,24 +1256,24 @@ function label(txt, x, y) {
   ctx.fillStyle = '#fff'; ctx.fillText(txt, x, y + 1);
 }
 function drawObsShape(o) {
-  const { x, y, w, h } = o;
+  const { x, y, w, h } = o, B = STORY.stages[st].bgi;
   if (o.k === 'low') {
-    if (st === 0) { ctx.fillStyle = '#8d8d95'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h * 0.6, w / 2, h * 0.55, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.ellipse(x + w / 2 - 8, y + h * 0.4, 12, 7, -0.3, 0, 7); ctx.fill(); }
-    else if (st === 1) ctx.drawImage(emo('🎤', 46), x - 6, y - 14);
-    else if (st === 2) ctx.drawImage(emo('🐛', 50), x - 8, y - 20);
+    if (B === 0) { ctx.fillStyle = '#8d8d95'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h * 0.6, w / 2, h * 0.55, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.ellipse(x + w / 2 - 8, y + h * 0.4, 12, 7, -0.3, 0, 7); ctx.fill(); }
+    else if (B === 1) ctx.drawImage(emo('🎤', 46), x - 6, y - 14);
+    else if (B === 2) ctx.drawImage(emo('🐛', 50), x - 8, y - 20);
     else if (STORY.stages[st].lowE && STORY.stages[st].lowE !== '📄') ctx.drawImage(emo(STORY.stages[st].lowE, 48), x - 8, y - 18);
     else { ctx.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? '#f2f2f2' : '#fff'; ctx.fillRect(x + (i % 2) * 3, y + h - (i + 1) * 9, w - 4, 8); ctx.strokeStyle = '#999'; ctx.strokeRect(x + (i % 2) * 3, y + h - (i + 1) * 9, w - 4, 8); } }
   } else if (o.k === 'tall') {
-    if (st === 0) { // 돌담
+    if (B === 0) { // 돌담
       for (let r = 0; r < 6; r++) for (let c = 0; c < 2; c++) { ctx.fillStyle = (r + c) % 2 ? '#9c9aa3' : '#86848e'; rr(x + c * 30 + (r % 2) * 4 - 2, y + h - (r + 1) * 25, 30, 24, 8); ctx.fill(); }
-    } else if (st === 1) { for (let i = 0; i < 15; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(x + (i % 3) * 2, y + h - (i + 1) * 10, w - 4, 9); ctx.fillStyle = '#e74c3c'; ctx.fillRect(x + 6 + (i % 3) * 2, y + h - (i + 1) * 10 + 3, 10, 2); } }
-    else { ctx.fillStyle = ['', '', '#e74c3c', '#4b4f5c', '#e98bb0', '#5a7bd8', '#9a8c7a'][st] || '#4b4f5c'; rr(x, y, w, h, 8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '22px Galmuri11'; ctx.textAlign = 'center';
+    } else if (B === 1) { for (let i = 0; i < 15; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(x + (i % 3) * 2, y + h - (i + 1) * 10, w - 4, 9); ctx.fillStyle = '#e74c3c'; ctx.fillRect(x + 6 + (i % 3) * 2, y + h - (i + 1) * 10 + 3, 10, 2); } }
+    else { ctx.fillStyle = ['', '', '#e74c3c', '#4b4f5c', '#e98bb0', '#5a7bd8', '#9a8c7a', '#6b7fa8'][B] || '#4b4f5c'; rr(x, y, w, h, 8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '22px Galmuri11'; ctx.textAlign = 'center';
       ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.label, 0, 8); ctx.restore(); }
   } else {
     const yy = y;
-    if (st === 1) { ctx.fillStyle = '#fff'; rr(x, yy, w, h, 6); ctx.fill(); ctx.fillStyle = '#2b2140'; ctx.font = '30px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('ENGLISH', x + w / 2, yy + 52); ctx.fillStyle = '#e74c3c'; ctx.font = '44px Galmuri11'; ctx.fillText('✗', x + w / 2, yy + 100); }
-    else if (st === 2) { ctx.fillStyle = '#4a4285'; rr(x, yy, w, h, 30); ctx.fill(); ctx.fillStyle = '#ffe38a'; ctx.font = '64px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('? ? ?', x + w / 2, yy + 80); }
-    else { ctx.fillStyle = st === 4 ? '#f4a6c3' : '#5b5f6b'; rr(x, yy, w, h, 30); ctx.fill(); ctx.drawImage(emo(STORY.stages[st].overE || '🔥', 54), x + w / 2 - 38, yy + 22); }
+    if (B === 1) { ctx.fillStyle = '#fff'; rr(x, yy, w, h, 6); ctx.fill(); ctx.fillStyle = '#2b2140'; ctx.font = '30px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('ENGLISH', x + w / 2, yy + 52); ctx.fillStyle = '#e74c3c'; ctx.font = '44px Galmuri11'; ctx.fillText('✗', x + w / 2, yy + 100); }
+    else if (B === 2) { ctx.fillStyle = '#4a4285'; rr(x, yy, w, h, 30); ctx.fill(); ctx.fillStyle = '#ffe38a'; ctx.font = '64px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('? ? ?', x + w / 2, yy + 80); }
+    else { ctx.fillStyle = B === 4 ? '#f4a6c3' : '#5b5f6b'; rr(x, yy, w, h, 30); ctx.fill(); ctx.drawImage(emo(STORY.stages[st].overE || '🔥', 54), x + w / 2 - 38, yy + 22); }
   }
 }
 function drawObs(o) {
@@ -1078,7 +1301,7 @@ function hud() {
   ctx.fillStyle = '#2b2140'; ctx.fillRect(298, 10, 404, 34);
   ctx.fillStyle = '#4fd1a5'; ctx.fillRect(302, 14, Math.floor(396 * Math.min(1, growth / S.goal) / 6) * 6, 26);
   ctx.fillStyle = '#fff'; ctx.font = '15px Galmuri11'; ctx.textAlign = 'center';
-  ctx.fillText(`${S.time}  ${S.name}  먹은 것 ${Math.min(growth, S.goal)}/${S.goal}`, 500, 32);
+  ctx.fillText(`${S.time}  ${S.name}  먹은 것 ${Math.floor(Math.min(growth, S.goal))}/${S.goal}`, 500, 32);
   for (let i = 0; i <= LAST; i++) { ctx.fillStyle = i < st ? '#ffd43b' : i === st ? '#fff' : 'rgba(255,255,255,.35)'; ctx.fillRect(712 + i * 16, 22, 10, 10); }
   ctx.fillStyle = '#2b2140'; ctx.fillRect(842, 12, 108, 30); ctx.fillStyle = '#fff'; ctx.fillRect(845, 15, 102, 24);
   ctx.fillStyle = '#2b2140'; ctx.font = '15px Galmuri11'; ctx.textAlign = 'right'; ctx.fillText(`🍀 ${eaten}`, 935, 32);
@@ -1100,7 +1323,7 @@ function render() {
   if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${Math.max(0, flash)})`; ctx.fillRect(0, 0, W, H); }
 }
 function drawWorld() {
-  const si = state === 'title' ? 0 : st;
+  const si = state === 'title' ? 0 : STORY.stages[st].bgi;
   const wob = state === 'play' && ev && ev.type === 'wobble';
   ctx.save();
   if (wob) { ctx.translate(pxr(Math.sin(T * 3.1) * 14), pxr(Math.sin(T * 4.7) * 6)); }
@@ -1116,7 +1339,7 @@ function drawWorld() {
     if (state === 'levelup') for (let i = 0; i < 3; i++) { const a = T * 3 + i * 2.1; blit(emoPix('✨', 30), 170 + Math.cos(a) * 80, P.y - 90 + Math.sin(a) * 80); }
   } else {
     STORY.stages.map(x => x.key).forEach((k, i) => {
-      ctx.save(); ctx.translate(75 + i * 135, GROUND); ctx.scale(BODY[k].s * 0.78, BODY[k].s * 0.78);
+      ctx.save(); ctx.translate(62 + i * 119, GROUND); ctx.scale(BODY[k].s * 0.72, BODY[k].s * 0.72);
       drawChar(k, P.run + i * 0.3, false); ctx.restore();
     });
   }
@@ -1135,6 +1358,8 @@ function drawUI() {
     ctx.font = '15px Galmuri11'; ctx.fillText(evBanner.sub, W / 2, y + 62); ctx.globalAlpha = 1;
   }
   if (state === 'qte') drawQTE();
+  if (state === 'pick') drawPick();
+  if (diary && state === 'play') drawDiary();
   if (state === 'faint') drawFaint();
   if (banner > 0 && state === 'play') {
     const S = STORY.stages[st], a = Math.min(1, banner);
@@ -1166,11 +1391,50 @@ function bigText(t, x, y, size, col) {
   ctx.fillStyle = '#2b2140'; [[-o, 0], [o, 0], [0, -o], [0, o], [o, o], [o * 2, o * 2]].forEach(([dx, dy]) => ctx.fillText(t, x + dx, y + dy));
   ctx.fillStyle = col; ctx.fillText(t, x, y);
 }
+function wrapText(t, maxW) {
+  const out = []; let line = '';
+  for (const w of t.split(' ')) { const tryL = line ? line + ' ' + w : w; if (ctx.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }
+  if (line) out.push(line); return out;
+}
+function drawDiary() {
+  const D = diary, a = Math.min(1, D.life * 1.5, (7 - D.life) * 4), x = 190, y = 464, w = 580;
+  ctx.globalAlpha = a;
+  ctx.fillStyle = '#2b2140'; ctx.fillRect(x + 5, y + 5, w, 68); ctx.fillStyle = '#fffaf0'; ctx.fillRect(x, y, w, 68);
+  ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, 68);
+  ctx.fillStyle = '#f4d5dd'; ctx.fillRect(x + 8, y + 8, 120, 22);
+  ctx.fillStyle = '#c0392b'; ctx.font = '13px Galmuri11'; ctx.textAlign = 'left'; ctx.fillText('📔 ' + D.d, x + 14, y + 24);
+  ctx.fillStyle = '#2b2140'; ctx.font = '15px "Gowun Dodum", sans-serif';
+  const shown = D.t.slice(0, Math.floor(D.shown));
+  wrapText(shown, w - 150).slice(0, 2).forEach((l, i) => ctx.fillText(l, x + 140, y + 26 + i * 22));
+  ctx.globalAlpha = 1;
+}
+function drawPick() {
+  const E = ev;
+  ctx.fillStyle = 'rgba(20,14,40,.6)'; ctx.fillRect(0, 0, W, H);
+  pixBox(130, 90, 700, 330, '#fffaf0');
+  ctx.fillStyle = '#7a5cff'; ctx.fillRect(400, 104, 160, 24); ctx.fillStyle = '#fff'; ctx.font = '14px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText('직접 고르기', W / 2, 121);
+  ctx.fillStyle = '#ff6b3d'; ctx.font = '28px Galmuri11'; ctx.fillText(E.title, W / 2, 166);
+  ctx.fillStyle = '#3b3150'; ctx.font = '16px Galmuri11'; ctx.fillText(E.sub, W / 2, 194);
+  E.options.forEach((op, i) => {
+    const bx = i ? 500 : 160, sel = E.chosen === i, dim = E.chosen >= 0 && !sel;
+    ctx.globalAlpha = dim ? 0.35 : 1;
+    ctx.fillStyle = '#2b2140'; ctx.fillRect(bx + 6, 222, 300, 90);
+    ctx.fillStyle = sel ? '#ffd43b' : (Math.floor(T * 3) % 2 && E.chosen < 0 ? '#c9f2e3' : '#8be0c6'); ctx.fillRect(bx, 216, 300, 90);
+    ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 4; ctx.strokeRect(bx, 216, 300, 90);
+    ctx.fillStyle = '#2b2140'; ctx.font = '17px Galmuri11'; ctx.fillText(op.label, bx + 150, 258);
+    ctx.font = '13px Galmuri11'; ctx.fillStyle = '#5a4a6a'; ctx.fillText(i ? '→ 키 / 오른쪽 탭' : '← 키 / 왼쪽 탭', bx + 150, 288);
+    ctx.globalAlpha = 1;
+  });
+  if (E.chosen >= 0) {
+    ctx.fillStyle = '#2b2140'; ctx.font = '16px "Gowun Dodum", sans-serif';
+    wrapText(E.options[E.chosen].reply, 620).forEach((l, i) => ctx.fillText(l, W / 2, 350 + i * 24));
+  } else { ctx.fillStyle = '#7a6f8a'; ctx.font = '14px Galmuri11'; ctx.fillText('어느 쪽을 골라도 괜찮다. 내 인생이니까.', W / 2, 360); }
+}
 function drawQTE() {
   const E = ev, interview = E.jitter > 0.5;
   ctx.fillStyle = 'rgba(20,14,40,.55)'; ctx.fillRect(0, 0, W, H);
   pixBox(170, 120, 620, 270, '#fffaf0');
-  const icon = interview ? '🎤' : (picked && picked.id === 'security' ? '🛡️' : '🔧');
+  const icon = E.icon || (interview ? '🎤' : (picked && picked.id === 'security' ? '🛡️' : '🔧'));
   const sh = interview ? Math.sin(T * 45) * 3 : 0;
   ctx.drawImage(emo(icon, 46), 200 + sh, 140);
   ctx.fillStyle = '#ff6b3d'; ctx.font = '34px Galmuri11'; ctx.textAlign = 'center'; ctx.fillText(E.title, W / 2, 178);
@@ -1217,7 +1481,7 @@ function renderEnding() {
     ctx.strokeStyle = '#8a6040'; ctx.lineWidth = 9; ctx.strokeRect(620, 40, 270, 170); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(755, 40); ctx.lineTo(755, 210); ctx.stroke();
     ctx.fillStyle = '#e99ab4'; ctx.beginPath(); ctx.moveTo(600, 30); ctx.quadraticCurveTo(640, 120, 615, 225); ctx.lineTo(596, 225); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(910, 30); ctx.quadraticCurveTo(870, 120, 895, 225); ctx.lineTo(914, 225); ctx.closePath(); ctx.fill();
-    STORY.stages.forEach((S, i) => { const fx = 480 + i * 64, fy = 250; ctx.fillStyle = '#8a6040'; ctx.fillRect(fx, fy, 54, 66); ctx.fillStyle = '#fffaf0'; ctx.fillRect(fx + 6, fy + 6, 42, 54); });
+    STORY.stages.forEach((S, i) => { const fx = 488 + i * 55, fy = 250; ctx.fillStyle = '#8a6040'; ctx.fillRect(fx, fy, 50, 62); ctx.fillStyle = '#fffaf0'; ctx.fillRect(fx + 5, fy + 5, 40, 52); });
     ctx.fillStyle = '#9a6b45'; ctx.fillRect(380, 380, 80, 90); ctx.fillStyle = '#7d5435'; ctx.fillRect(388, 415, 64, 6);
     ctx.fillStyle = '#c9a26b'; ctx.fillRect(415, 330, 9, 50); ctx.fillStyle = '#fff1c9'; ctx.beginPath(); ctx.moveTo(396, 335); ctx.lineTo(444, 335); ctx.lineTo(434, 300); ctx.lineTo(406, 300); ctx.closePath(); ctx.fill();
     const c = emo('📸', 30); ctx.drawImage(c, 398, 350);
@@ -1229,10 +1493,10 @@ function renderEnding() {
   // 반짝이는 별
   ctx.fillStyle = '#fff'; for (let i = 0; i < 26; i++) if (Math.sin(T * 1.3 + i) > -0.2) ctx.fillRect(pxr(633 + (i * 97) % 240), pxr(52 + (i * 53) % 145), PX, PX);
   // 스탠드 불빛 (계단식)
-  const lv = 1 - dim; [[150, 0.10], [105, 0.12], [65, 0.14]].forEach(([r, al]) => { ctx.fillStyle = `rgba(255,222,150,${al * lv})`; ctx.fillRect(pxr(420 - r), pxr(330 - r), pxr(r * 2), pxr(r * 2)); });
+  const lv = 1 - dim; [[150, 0.08], [105, 0.1], [65, 0.12]].forEach(([r, al]) => { ctx.fillStyle = `rgba(255,222,150,${al * lv})`; ctx.beginPath(); ctx.arc(420, 330, r, 0, 7); ctx.fill(); });
   // 액자 속 얼굴은 선명하게
-  STORY.stages.forEach((S, i) => { const fx = 480 + i * 64, fy = 250, img = FACES[S.key];
-    if (img && img.naturalWidth) hiRes(() => { ctx.save(); ctx.beginPath(); ctx.rect(fx + 6, fy + 6, 42, 54); ctx.clip(); ctx.drawImage(img, fx - 2, fy + 2, 58, 58 * img.naturalHeight / img.naturalWidth); ctx.restore(); }); });
+  STORY.stages.forEach((S, i) => { const fx = 488 + i * 55, fy = 250, img = FACES[S.key];
+    if (img && img.naturalWidth) hiRes(() => { ctx.save(); ctx.beginPath(); ctx.rect(fx + 5, fy + 5, 40, 52); ctx.clip(); ctx.drawImage(img, fx - 4, fy + 2, 58, 58 * img.naturalHeight / img.naturalWidth); ctx.restore(); }); });
   // 누워 있는 할머니 예빈 (머리는 베개 쪽)
   ctx.save(); ctx.translate(705, 418); ctx.rotate(-Math.PI / 2); ctx.scale(0.9, 0.9);
   drawChar('senior', 0, false, { stand: true }); ctx.restore();

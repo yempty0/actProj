@@ -72,6 +72,7 @@
   .pad.on{background:rgba(255,212,59,.9)}
   #title{align-items:flex-start;padding-top:18px;background:rgba(20,14,40,.25)}
   #title .card{padding:18px 30px}
+  #btnMute{position:absolute;right:12px;top:50px;z-index:6;font-size:18px;background:#fffaf0;border:3px solid #2b2140;box-shadow:3px 3px 0 #2b2140;padding:2px 10px;cursor:pointer}
   #padJump{left:12px} #padSlide{right:12px}
   #rot{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-family:Galmuri11,monospace;font-size:22px;text-align:center;z-index:9;background:#1b1530;padding:30px}
   @media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
@@ -144,10 +145,11 @@
     </div>
   </div>
 
+  <button id="btnMute" title="소리 켜기/끄기 (M)">🔊</button>
   <div class="pad" id="padJump">점프</div>
   <div class="pad" id="padSlide">숙이기</div>
 </div>
 <div id="rot">📱 폰을 가로로 돌려 주세요<br><small style="font-size:15px">가로로 해야 잘 보여요</small></div>
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>
