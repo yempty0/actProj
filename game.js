@@ -330,6 +330,7 @@ const STORY = {
     ['', '그럼 이제 좀 자 볼까.'],
     ['big', 'THE END'],
     ['credit', '감독 주연 각본 박예빈'],
+    ['credit', '배경음악 Pixabay에서 가져옴'],
   ],
 
   fall: [
@@ -491,7 +492,7 @@ const SONGS = {
 };
 let song = null, mStep = 0, mNext = 0;
 const nf = (S, deg, oct = 0) => 440 * Math.pow(2, (S.root + S.sc[((deg % 7) + 7) % 7] + 12 * (Math.floor(deg / 7) + oct) - 69) / 12);
-function playSong(k) { song = SONGS[k] || null; mStep = 0; if (AC) mNext = AC.currentTime + 0.1; }
+function playSong(k) { song = null; bgm(STAGE_BGM[k] || 'past'); }
 function musicTick() {
   if (!AC || !song || state === 'ending') return;
   const S = song, stepT = 60 / S.bpm / 2;
@@ -506,8 +507,33 @@ function musicTick() {
     mStep++; mNext += stepT;
   }
 }
-setInterval(musicTick, 40);
-function setMute(m) { MUTED = m; if (MASTER) MASTER.gain.value = m ? 0 : 1; try { localStorage.setItem('yebinMute', m ? '1' : '0'); } catch (e) {} const b = document.getElementById('btnMute'); if (b) b.textContent = m ? '🔇' : '🔊'; }
+// 8비트 합성 음악 대신 직접 고른 배경음악(mp3)을 쓴다. 합성 곡은 남겨만 둠
+/* ---------- 배경음악 (Pixabay) ---------- */
+const BGM_FILES = { past: 'bgm_past.mp3', now: 'bgm_now.mp3', love: 'bgm_love.mp3', journey: 'bgm_journey.mp3' };
+const BGM_VOL = { past: 0.26, now: 0.24, love: 0.3, journey: 0.5 };   // 곡마다 원래 크기가 달라서 맞춰 둠
+const STAGE_BGM = { kid: 'past', student: 'past', adult: 'now', seeker: 'now', office: 'love', bride: 'love', traveler: 'journey', senior: 'journey' };
+const BGMS = {}; let bgmCur = null;
+function bgmEl(name) {
+  if (BGMS[name]) return BGMS[name];
+  const a = new Audio(); a.loop = true; a.preload = 'auto'; a.volume = 0;
+  a.onerror = () => { if (!a.dataset.retry) { a.dataset.retry = 1; a.src = 'assets/' + BGM_FILES[name]; } };
+  a.src = BGM_FILES[name]; return BGMS[name] = a;
+}
+function fadeTo(a, target, ms, done) {
+  clearInterval(a._fade); const from = a.volume, t0 = performance.now();
+  a._fade = setInterval(() => { const f = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (target - from) * f));
+    if (f >= 1) { clearInterval(a._fade); done && done(); } }, 40);
+}
+function bgm(name) {
+  if (bgmCur === name) return;
+  if (bgmCur) { const old = BGMS[bgmCur]; fadeTo(old, 0, 900, () => old.pause()); }
+  bgmCur = name; if (!name) return;
+  const a = bgmEl(name); a.muted = MUTED;
+  if (name === 'past' && state === 'ending') a.currentTime = 0;
+  const p = a.play(); if (p && p.catch) p.catch(() => {});
+  fadeTo(a, BGM_VOL[name], 1200);
+}
+function setMute(m) { MUTED = m; if (MASTER) MASTER.gain.value = m ? 0 : 1; Object.values(BGMS).forEach(a => a.muted = m); try { localStorage.setItem('yebinMute', m ? '1' : '0'); } catch (e) {} const b = document.getElementById('btnMute'); if (b) b.textContent = m ? '🔇' : '🔊'; }
 
 /* ---------- 게임 상태 ---------- */
 let state = 'title';   // title | play | levelup | card | choice | fall | ending
@@ -677,7 +703,7 @@ const rows = (el, arr) => { $(el).innerHTML = arr.map(([a, b]) => `<div><b>${a}<
 
 $('tTitle').textContent = STORY.title; $('tSub').textContent = STORY.subtitle;
 rows('whyRows', STORY.why);
-$('btnWhy').onclick = () => show('why');
+$('btnWhy').onclick = () => { audio(); bgm('past'); show('why'); };
 $('btnWhyClose').onclick = () => show('title');
 $('btnStart').onclick = () => { audio(); SFX.eat(); resetAll(); show(null); startStage(0); };
 $('btnUp').onclick = () => { audio(); show(null); hp = 100; P.inv = 2; objs = objs.filter(o => o.t !== 'obs' || o.x > 420); state = 'play'; };
@@ -689,7 +715,7 @@ $('btnGrow').onclick = () => {
 };
 $('btnMute').textContent = MUTED ? '🔇' : '🔊';
 $('btnMute').onclick = e => { e.stopPropagation(); audio(); setMute(!MUTED); };
-$('btnAgain').onclick = () => { show('title'); state = 'title'; st = 0; };
+$('btnAgain').onclick = () => { show('title'); state = 'title'; st = 0; bgm('past'); };
 
 function resetAll() { picked = null; eaten = 0; falls = 0; dist = 0; bandage = false; ANS = {}; }
 
@@ -721,7 +747,7 @@ function openEnding() {
   endDur = (1500 + ls.length * 2300) / 1000;
   $('endBtns').classList.remove('on');
   setTimeout(() => $('endBtns').classList.add('on'), 1500 + ls.length * 2300 + 1500);
-  audio(); [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.45, 0.9, 'sine', 0.07));
+  audio(); bgmCur = null; Object.values(BGMS).forEach(a => fadeTo(a, 0, 1500, () => a.pause())); setTimeout(() => { if (state === 'ending') bgm('past'); }, 1600);
 }
 
 /* ---------- 파티클 ---------- */
